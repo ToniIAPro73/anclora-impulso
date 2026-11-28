@@ -13,7 +13,11 @@ import {
 import { AppError } from '../middleware/errorHandler';
 import type { CreateSessionInput } from '../utils/validators';
 import { awardXP, updateStreak } from './gamification.service';
-import { recordStrengthProgressForSession } from './strength-progress.service';
+import {
+  RECOMPUTE_TX_OPTIONS,
+  recomputePersonalRecordsInTx,
+  recordStrengthProgressForSession,
+} from './strength-progress.service';
 import { recordWorkoutCompletedActivity } from './social.service';
 
 /**
@@ -281,15 +285,23 @@ export async function updateSession(id: string, userId: string, data: Partial<Cr
 export async function deleteSession(id: string, userId: string) {
   const session = await prisma.workoutSession.findFirst({
     where: { id, userId },
+    select: { id: true, exercises: { select: { exerciseId: true } } },
   });
 
   if (!session) {
     throw new AppError(404, 'Sesión no encontrada');
   }
 
-  await prisma.workoutSession.delete({
-    where: { id },
-  });
+  // Personal records F4 (D3 = A): a record held by the deleted session drops to the next faithful set, or disappears.
+  // Delete and recompute commit together, so a failed recompute never leaves a record backed by a deleted session.
+  await prisma.$transaction(async (tx) => {
+    await tx.workoutSession.delete({ where: { id } });
+    await recomputePersonalRecordsInTx(
+      tx,
+      userId,
+      session.exercises.map((exercise) => exercise.exerciseId),
+    );
+  }, RECOMPUTE_TX_OPTIONS);
 }
 
 /**
@@ -332,25 +344,31 @@ export async function getProgressStats(userId: string) {
   const totalDuration = sessions.reduce((sum, s) => sum + s.duration, 0);
   const avgDuration = sessions.length > 0 ? totalDuration / sessions.length : 0;
 
-  // Récords personales (peso máximo por ejercicio)
+  // Récords personales (peso máximo por ejercicio). Personal records F4 (D4 = A): faithful sessions only
+  // (recordingVersion = 2), and `date` is the session of the heaviest set (earliest one on a tie), same rule as
+  // personal_records.maxWeight. Response shape unchanged.
   const personalRecords = await prisma.$queryRaw<Array<{
     exercise_id: string;
     exercise_name: string;
     max_weight: number;
     date: Date;
   }>>`
-    SELECT 
-      e.id as exercise_id,
-      e.name as exercise_name,
-      MAX(ss.weight) as max_weight,
-      MAX(ws."completedAt") as date
-    FROM "session_sets" ss
-    JOIN "session_exercises" se ON ss."sessionExerciseId" = se.id
-    JOIN "exercises" e ON se."exerciseId" = e.id
-    JOIN "workout_sessions" ws ON se."sessionId" = ws.id
-    WHERE ws."userId" = ${userId}
-    GROUP BY e.id, e.name
-    ORDER BY max_weight DESC
+    SELECT exercise_id, exercise_name, max_weight, date
+    FROM (
+      SELECT DISTINCT ON (e.id)
+        e.id as exercise_id,
+        e.name as exercise_name,
+        ss.weight as max_weight,
+        ws."completedAt" as date
+      FROM "session_sets" ss
+      JOIN "session_exercises" se ON ss."sessionExerciseId" = se.id
+      JOIN "exercises" e ON se."exerciseId" = e.id
+      JOIN "workout_sessions" ws ON se."sessionId" = ws.id
+      WHERE ws."userId" = ${userId}
+        AND ws."recordingVersion" = 2
+      ORDER BY e.id, ss.weight DESC, ws."completedAt" ASC
+    ) best
+    ORDER BY max_weight DESC, exercise_id ASC
     LIMIT 10
   `;
 

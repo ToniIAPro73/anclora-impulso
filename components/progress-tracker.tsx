@@ -644,10 +644,13 @@ export function ProgressTracker() {
                 <div className="text-center py-12">
                   <Trophy className="w-12 h-12 text-gray-400 mx-auto mb-4" />
                   <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-                    {isSpanish ? "No hay récords registrados" : "No records registered"}
+                    {isSpanish ? "Aún no hay récords" : "No records yet"}
                   </h3>
                   <p className="text-gray-600 dark:text-gray-400">
-                    {isSpanish ? "Completa entrenamientos para establecer tus récords personales" : "Complete workouts to set your personal records"}
+                    {/* Personal records F4 (D5): records come only from sessions logged with the set logger (F2). */}
+                    {isSpanish
+                      ? "Tus récords se calculan con las sesiones registradas desde el nuevo registro de series. Completa un entrenamiento para empezar."
+                      : "Your records are calculated from sessions logged with the new set logger. Complete a workout to get started."}
                   </p>
                 </div>
               ) : (

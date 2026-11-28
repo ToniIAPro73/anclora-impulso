@@ -72,7 +72,7 @@ isolated_local_run() { # kind label cmd...
       JWT_SECRET="unit-secret-not-used" JWT_REFRESH_SECRET="unit-refresh-not-used" NODE_ENV=test "$@" ) > "$art/output.log" 2>&1
   rc=$?
   set -e
-  sed -E -i '' 's#postgres(ql)?://[^[:space:]@]*@#postgresql://***@#g; s#Bearer [A-Za-z0-9._~+/=-]+#Bearer ***#g' "$art/output.log"
+  sed -E -i.bak 's#postgres(ql)?://[^[:space:]@]*@#postgresql://***@#g; s#Bearer [A-Za-z0-9._~+/=-]+#Bearer ***#g' "$art/output.log" && rm -f "$art/output.log.bak"
   RUN_ID="$run_id" KIND="$kind" CMD="$*" RC="$rc" IDENT="$ident" ART="$art" python3 - <<'PY'
 import json, os, datetime
 e = os.environ
@@ -158,7 +158,7 @@ PY
     # failure bundles live in the clone: bring them (sanitized by the reporter) next to the run record
     if [ -d "$CLONE/backend/artifacts/test-failures" ]; then cp "$CLONE"/backend/artifacts/test-failures/* "$RUN_ART/" 2>/dev/null || true; cp "$CLONE"/backend/artifacts/test-failures/* "$BACKEND_DIR/artifacts/test-failures/" 2>/dev/null || true; fi
     if [ "$CODE" -ne 0 ]; then
-      sed -E -i '' 's#postgres(ql)?://[^[:space:]@]*@#postgresql://***@#g; s#Bearer [A-Za-z0-9._~+/=-]+#Bearer ***#g; s#eyJ[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]*#[jwt]#g; s#rt1\.[A-Za-z0-9_-]{10,}#rt1.[refresh]#g' "$RUN_LOG"
+      sed -E -i.bak 's#postgres(ql)?://[^[:space:]@]*@#postgresql://***@#g; s#Bearer [A-Za-z0-9._~+/=-]+#Bearer ***#g; s#eyJ[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]*#[jwt]#g; s#rt1\.[A-Za-z0-9_-]{10,}#rt1.[refresh]#g' "$RUN_LOG" && rm -f "$RUN_LOG.bak"
       echo "[test-db] run $RUN_ID failed (exit $CODE); record kept at backend/artifacts/test-runs/$RUN_ID"
     else
       echo "[test-db] run $RUN_ID passed; identity at backend/artifacts/test-runs/$RUN_ID/identity.json"

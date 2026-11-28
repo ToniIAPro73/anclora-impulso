@@ -11,7 +11,14 @@ mkdir -p "$TARGET/backend"
 for entry in src prisma tests scripts package.json tsconfig.json jest.config.js jest.integration.config.js jest.setup.js; do
   [ -e "$SRC/$entry" ] && cp -R "$SRC/$entry" "$TARGET/backend/$entry"
 done
-cp -cR "$SRC/node_modules" "$TARGET/backend/node_modules"   # APFS clone: instant, no extra space, independent files
+# Repository-level data read by the backend at load time (e.g. shared/nutrition-protocols.json, resolved relative to src).
+cp -R "$ROOT/shared" "$TARGET/shared"
+# Independent files are required: `prisma generate` below rewrites the client inside the clone (never hard links).
+if [ "$(uname -s)" = "Darwin" ]; then
+  cp -cR "$SRC/node_modules" "$TARGET/backend/node_modules"   # APFS clone: instant, no extra space
+else
+  cp -R --reflink=auto "$SRC/node_modules" "$TARGET/backend/node_modules"   # GNU cp: CoW where supported, else a full copy
+fi
 
 # 1. no operational env file anywhere in the clone's own tree
 if find "$TARGET/backend" -path "$TARGET/backend/node_modules" -prune -o -name '.env*' -print | grep -q .; then
@@ -23,6 +30,7 @@ for entry in src prisma tests package.json tsconfig.json jest.config.js jest.int
     echo "clone-backend: copy differs from working tree at $entry" >&2; exit 1
   fi
 done
+diff -rq "$ROOT/shared" "$TARGET/shared" >/dev/null || { echo "clone-backend: copy differs from working tree at shared" >&2; exit 1; }
 # 3. no earlier build output reused
 for stale in dist .next coverage artifacts logs; do
   [ -e "$TARGET/backend/$stale" ] && { echo "clone-backend: unexpected $stale in clone" >&2; exit 1; }

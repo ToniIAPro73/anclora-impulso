@@ -59,6 +59,8 @@ async function historyFor(user: TestUser, exerciseId: string) {
     .send({
       workoutId: workout.id,
       duration: 1200,
+      // Personal records F4: only faithful (v2) sessions produce the record counted in EXPECTED_HISTORY.
+      recordingVersion: 2,
       exercises: [{ exerciseId, sets: [{ reps: 10, weight: 20, order: 0 }, { reps: 8, weight: 22.5, order: 1 }] }],
     });
   expect(res.status).toBe(201);

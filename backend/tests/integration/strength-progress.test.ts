@@ -58,6 +58,8 @@ describe('strength progress tracking', () => {
       .send({
         workoutId: workout.id,
         duration: 2400,
+        // Personal records F4: only faithful (v2) sessions back records; the legacy case is in personal-records-f4.test.ts.
+        recordingVersion: 2,
         exercises: [
           {
             exerciseId: exercise.id,

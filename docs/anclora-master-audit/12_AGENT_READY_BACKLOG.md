@@ -506,7 +506,7 @@ Decisiones comunes de Toni (2026-11-25): umbral de inactividad de **4 h**; las s
 - **Dependencias:** TASK-041.
 
 ### TASK-043 · F4 · Recalcular récords con historial fiel
-- **Estado:** Pendiente.
+- **Estado:** Publicada (2026-11-28, `PROMOTE=FULL` autorizado por Toni sin validación humana local); QA funcional local PASS; backfill de producción (T7b) pendiente de autorización. SDD: `sdd/features/personal-records-f4/`.
 - **Resultado esperado:** los récords personales se recalculan solo con sesiones `recordingVersion = 2`; los récords
   de legado dejan de mostrarse como vigentes; recálculo idempotente y verificable.
 - **Dependencias:** TASK-041, TASK-042.
