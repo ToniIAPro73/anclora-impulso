@@ -1,7 +1,7 @@
 # Personal records F4 — Tasks v1
 
 Branch `development` (no feature branch). Decisions D1–D5 approved (all recommendations, 2026-11-26). No migration.
-Released 2026-11-28: Toni authorised publication without local human validation; committed to `development` and promoted with `PROMOTE=FULL`. **T7 (production backfill) not run yet.**
+Released 2026-11-28: Toni authorised publication without local human validation; committed to `development` and promoted with `PROMOTE=FULL`. T7b production backfill applied on 2026-11-28 with Toni's authorization.
 
 | Task | Criteria | Status | Evidence |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Released 2026-11-28: Toni authorised publication without local human validation;
 | T5 Empty-state text (ES/EN) on the progress screen, Records tab | AC10 | done | visual QA below |
 | T6 Full suites, typecheck, lint, build, visual QA | AC11 | done | "T6 evidence" below |
 | T7a Release: commit to `development`, `PROMOTE=FULL` full chain | AC12 | dispatched (2026-11-28) | promote workflow, see "Release" below |
-| T7b Production backfill: OD-03 backup, dry run, apply, QA check | AC12 | pending | needs Toni's explicit authorization |
+| T7b Production backfill: OD-03 backup, dry run, apply, QA check | AC12 | done (2026-11-28) | "T7b apply" below |
 
 ## Implementation notes
 - `personal_records` is now purely derived: one rule (FR-002) computes it from v2 sets for save, delete and backfill.
@@ -69,6 +69,27 @@ Press) so existing QA records were untouched. Evidence: `anclora-verificacion/re
 - Local runtime finding (not F4): local `.env` files carry no Anclora Identity configuration and the production
   Identity client `anclora-impulso` only accepts the Render callback, so the Identity button cannot appear on
   localhost without an Identity-side change. Agent QA on localhost used the production QA session re-signed locally.
+
+### T7b dry run (2026-11-28, production)
+- Release confirmed: `development`/`staging`/`production`/`main` at `fe3beef`; promote run `46167831916` success,
+  Render deploy `dep-dc5gfr60tbcc73e7ia7g` live for `fe3beef` (F4 backend in production). First dispatch
+  `46167620846` stopped at the gate (`test-backend` still in progress); nothing promoted by it.
+- T7b had not run before (no evidence in SDD or logs; the dry run below still finds legacy rows).
+- Target: Neon `lucky-hat-25002521` / `br-gentle-bar-ag3slpph` / `ep-lingering-paper-agjnrga3` (host asserted).
+- `recompute-personal-records.ts` (dry run): `{"users":92,"created":0,"updated":0,"unchanged":1,"removed":99}`.
+  Total rows today: 100 → 1 after apply (QA Barbell Curls, v2).
+- Read-only breakdown (`anclora-verificacion/t7-desglose-solo-lectura.cjs`, counts only): 91 rows of 91 test/QA
+  accounts; 8 rows of 1 other account (achieved 2026-07-24 … 2026-09-14, legacy sessions only). Removal is the
+  approved D1 = A behaviour; sessions untouched.
+
+### T7b apply (2026-11-28, production, authorised by Toni)
+- OD-03 backup: Neon branch `br-hidden-pine-agha9a48`, created by Toni (operator attestation; not checked through the
+  Neon API, `NEON_API_KEY` is not available locally). Extra local export of the 100 pre-apply rows:
+  `anclora-verificacion/t7-personal-records-pre-apply.json` (mode 0600).
+- `--apply`: `{"users":92,"created":0,"updated":0,"unchanged":1,"removed":99}` = dry-run counts (F4-AC09).
+- Re-run (dry): `{"users":1,"unchanged":1,"removed":0}` → idempotent (F4-AC06).
+- QA check (read-only): `personal_records` total 1; QA user only Barbell Curls 12.5 kg / e1RM 16.67 (v2); legacy
+  record `6ab52312…` gone (F4-AC07, F4-AC12). Sessions untouched.
 
 ## T0 notes
 - Integration red run: AC03, AC04, AC05, AC07/AC09 and AC08 failed; AC02 already passed (saving a v2 session already
