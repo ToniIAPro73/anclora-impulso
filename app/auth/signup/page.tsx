@@ -39,7 +39,7 @@ export default function SignupPage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="pb-5 text-center">
-              <Button asChild className="w-full h-9 bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white text-sm font-medium">
+              <Button asChild className="w-full h-9 bg-gradient-to-r from-orange-700 to-red-600 hover:from-orange-800 hover:to-red-700 dark:from-orange-500 dark:to-red-500 dark:hover:from-orange-600 dark:hover:to-red-600 text-white text-sm font-medium">
                 <Link href="/auth/login">{t.auth.signIn}</Link>
               </Button>
             </CardContent>
@@ -174,7 +174,7 @@ export default function SignupPage() {
               )}
               <Button
                 type="submit"
-                className="w-full h-9 bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white text-sm font-medium"
+                className="w-full h-9 bg-gradient-to-r from-orange-700 to-red-600 hover:from-orange-800 hover:to-red-700 dark:from-orange-500 dark:to-red-500 dark:hover:from-orange-600 dark:hover:to-red-600 text-white text-sm font-medium"
                 disabled={isLoading}
                 aria-busy={isLoading}
               >

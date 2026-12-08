@@ -68,7 +68,7 @@ export default function AuthErrorPage({
             <div className="space-y-3">
               <Link
                 href="/auth/login"
-                className="inline-flex h-9 w-full items-center justify-center rounded-md bg-gradient-to-r from-orange-500 to-red-500 px-4 py-2 text-sm font-medium text-white shadow-xs transition-all hover:from-orange-600 hover:to-red-600 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="inline-flex h-9 w-full items-center justify-center rounded-md bg-gradient-to-r from-orange-700 to-red-600 px-4 py-2 text-sm font-medium text-white shadow-xs transition-all hover:from-orange-800 hover:to-red-700 dark:from-orange-500 dark:to-red-500 dark:hover:from-orange-600 dark:hover:to-red-600 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 Volver al inicio de sesión
               </Link>

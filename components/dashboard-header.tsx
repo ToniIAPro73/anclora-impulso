@@ -1,19 +1,18 @@
 "use client"
 
 import { useMemo } from "react"
-import { Globe, Moon, Monitor, Sun } from "lucide-react"
+import { Globe } from "lucide-react"
 
 import { DashboardUserMenu } from "@/components/dashboard-user-menu"
+import { ThemeCycleButton } from "@/components/theme-cycle-button"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { useAuth } from "@/lib/contexts/auth-context"
 import { useLanguage } from "@/lib/contexts/language-context"
-import { useTheme } from "@/lib/contexts/theme-context"
 
 export function DashboardHeader() {
   const { user } = useAuth()
   const { language, setLanguage, t } = useLanguage()
-  const { theme, setTheme } = useTheme()
 
   const welcomeMessage = useMemo(() => {
     const name = user?.fullName || user?.email?.split("@")[0] || "Usuario"
@@ -32,33 +31,7 @@ export function DashboardHeader() {
       </div>
 
       <div className="flex shrink-0 flex-wrap items-center gap-2 md:flex-nowrap">
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="outline" className="h-10 rounded-2xl bg-white/80 px-3 dark:bg-slate-950/70">
-              <span className="relative flex h-4 w-4 items-center justify-center">
-                <Sun className="absolute h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-                <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-              </span>
-              <span className="ml-3 text-[11px] font-semibold uppercase tracking-[0.16em]">
-                {theme === "system" ? t.dashboard.autoTheme : theme === "light" ? t.settings.light : t.settings.dark}
-              </span>
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="rounded-2xl">
-            <DropdownMenuItem onClick={() => setTheme("light")}>
-              <Sun className="mr-2 h-4 w-4" />
-              {t.settings.light}
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setTheme("dark")}>
-              <Moon className="mr-2 h-4 w-4" />
-              {t.settings.dark}
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setTheme("system")}>
-              <Monitor className="mr-2 h-4 w-4" />
-              {t.settings.system}
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <ThemeCycleButton />
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>

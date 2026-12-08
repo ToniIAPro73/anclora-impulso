@@ -145,7 +145,7 @@ export function LoginPageContent({ defaultEmail = "", defaultPassword = "" }: Lo
               )}
               <Button
                 type="submit"
-                className="h-10 w-full rounded-2xl bg-gradient-to-r from-orange-500 via-red-500 to-rose-500 text-sm font-semibold text-white hover:from-orange-600 hover:via-red-500 hover:to-rose-600"
+                className="h-10 w-full rounded-2xl bg-gradient-to-r from-orange-700 via-orange-700 to-red-600 text-sm font-semibold text-white hover:from-orange-800 hover:via-orange-800 hover:to-red-700 dark:from-orange-500 dark:via-red-500 dark:to-rose-500 dark:hover:from-orange-600 dark:hover:via-red-500 dark:hover:to-rose-600"
                 disabled={isLoading}
                 aria-busy={isLoading}
               >
