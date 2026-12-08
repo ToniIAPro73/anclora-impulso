@@ -73,7 +73,7 @@ export function LoginPageContent({ defaultEmail = "", defaultPassword = "" }: Lo
   }
 
   return (
-    <div className="relative flex h-screen items-center justify-center overflow-y-auto bg-[radial-gradient(circle_at_top,_rgba(251,146,60,0.25),_transparent_38%),linear-gradient(135deg,_rgba(255,247,237,1)_0%,_rgba(255,237,213,0.85)_42%,_rgba(255,255,255,1)_100%)] p-6 dark:bg-[radial-gradient(circle_at_top,_rgba(249,115,22,0.14),_transparent_36%),linear-gradient(135deg,_rgba(2,6,23,1)_0%,_rgba(15,23,42,0.96)_48%,_rgba(30,41,59,0.92)_100%)]">
+    <div className="auth-screen relative flex min-h-[100dvh] items-center justify-center px-4 pb-4 pt-16 min-[1024px]:pt-4 bg-[radial-gradient(circle_at_top,_rgba(251,146,60,0.25),_transparent_38%),linear-gradient(135deg,_rgba(255,247,237,1)_0%,_rgba(255,237,213,0.85)_42%,_rgba(255,255,255,1)_100%)] dark:bg-[radial-gradient(circle_at_top,_rgba(249,115,22,0.14),_transparent_36%),linear-gradient(135deg,_rgba(2,6,23,1)_0%,_rgba(15,23,42,0.96)_48%,_rgba(30,41,59,0.92)_100%)]">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute left-[12%] top-[10%] h-28 w-28 rounded-full bg-orange-300/20 blur-3xl dark:bg-orange-500/10" />
         <div className="absolute bottom-[12%] right-[10%] h-36 w-36 rounded-full bg-red-300/20 blur-3xl dark:bg-red-500/10" />
@@ -81,13 +81,13 @@ export function LoginPageContent({ defaultEmail = "", defaultPassword = "" }: Lo
       </div>
 
       <div className="relative w-full max-w-[460px]">
-        <Card className="border-white/70 bg-white/78 shadow-[0_32px_80px_-40px_rgba(234,88,12,0.45)] backdrop-blur-xl transition-[transform,box-shadow] duration-300 ease-out hover:scale-[1.018] hover:shadow-[0_48px_100px_-35px_rgba(234,88,12,0.65)] dark:border-orange-400/10 dark:bg-slate-950/82 dark:hover:shadow-[0_48px_100px_-35px_rgba(234,88,12,0.65)]">
-          <CardHeader className="pb-3 pt-5 text-center">
+        <Card className="auth-card min-h-[560px] justify-center gap-0 rounded-3xl py-0 border-white/70 bg-white/78 shadow-[0_32px_80px_-40px_rgba(234,88,12,0.45)] backdrop-blur-xl transition-[transform,box-shadow] duration-300 ease-out hover:scale-[1.018] hover:shadow-[0_48px_100px_-35px_rgba(234,88,12,0.65)] dark:border-orange-400/10 dark:bg-slate-950/82 dark:hover:shadow-[0_48px_100px_-35px_rgba(234,88,12,0.65)]">
+          <CardHeader className="auth-header block px-6 pb-3 pt-5 text-center">
             <BrandLogo size={50} priority className="mx-auto mb-2" />
             <div className="mx-auto mb-1.5 h-px w-[50px] bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
-            <CardTitle className="text-sm font-bold text-gray-900 dark:text-white">Anclora Impulso</CardTitle>
+            <CardTitle className="text-sm font-bold leading-5 text-gray-900 dark:text-white">Anclora Impulso</CardTitle>
           </CardHeader>
-          <CardContent className="pb-4 pt-0">
+          <CardContent className="px-6 pb-6 pt-0">
             <form onSubmit={handleLogin} className="space-y-2.5" aria-label="Login form">
               <div className="space-y-1">
                 <Label htmlFor="email" className="text-xs font-medium text-gray-700 dark:text-gray-300">
@@ -189,7 +189,7 @@ export function LoginPageContent({ defaultEmail = "", defaultPassword = "" }: Lo
                   className="mb-2 flex h-9 w-full items-center justify-center gap-2 rounded-2xl border border-amber-500/40 bg-amber-500/10 text-xs font-semibold text-amber-800 transition-colors hover:bg-amber-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 disabled:cursor-wait disabled:opacity-70 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-200 dark:hover:bg-amber-400/20"
                 >
                   <ShieldCheck size={14} aria-hidden="true" />{" "}
-                  {isIdentityLoading ? "Conectando con Anclora Identity..." : "Continuar con Anclora Identity"}
+                  {isIdentityLoading ? t.auth.identityConnecting : t.auth.identityContinue}
                 </button>
               )}
               <div className="grid grid-cols-2 gap-2">

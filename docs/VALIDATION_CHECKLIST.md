@@ -1,21 +1,22 @@
-# Checklist de validación — sincronización de contratos canónicos (2026-10-30)
+# Checklist de validación — Pantalla de acceso (2026-12-08)
 
 > Se sobrescribe en cada entrega; el historial queda en Git.
 
-**Repositorio:** anclora-impulso
-**Rama:** development
-**Datos:** no se usaron ni modificaron datos de aplicación.
+**Repositorio:** anclora-impulso · **Rama:** development · Sin cambios de datos ni migraciones.
 
 ## 1. Qué cambia
-- 3 copias locales de contratos AOS se refrescan desde Vault (retiran referencias a repositorios retirados e históricos). Solo ficheros de contratos.
+- Tarjeta según contrato 1.6.0; botón de tema e idioma en las pantallas de acceso.
+- El botón de Identity se traduce; «Google/Gmail» pasa a «Google».
 
 ## 2. Ya comprobado por el agente
 | Comprobación | Resultado |
 | --- | --- |
-| `aos-propagate-contracts` (solo copias existentes), diff limitado a `docs/standards`/`sdd/contracts` | PASS |
+| typecheck, lint, Jest (243), build | PASS |
+| Local: 8 tamaños, todos los idiomas, estado de error, solapamientos (72, ambos productos) | PASS |
+| Botón de tema oscuro → claro → sistema y persistencia | PASS |
 
 ## 3. NOT_RUN
-Tests, lint, build y E2E de la aplicación: el diff es solo documentación contractual.
+Dispositivos físicos, Safari y Firefox.
 
 ## 4. Para Toni
-Sin pasos manuales. Bloqueante: no.
+Recargar la pantalla de acceso en el portátil: sin scroll, botón de tema e idioma arriba a la derecha.

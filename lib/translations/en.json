@@ -68,8 +68,10 @@
     "legalMiddle": "and the",
     "privacy": "Privacy policy",
     "legalSuffix": ".",
+    "identityContinue": "Continue with Anclora Identity",
+    "identityConnecting": "Connecting to Anclora Identity...",
     "socialAccess": "Social access",
-    "google": "Google/Gmail",
+    "google": "Google",
     "github": "GitHub",
     "socialComingSoon": "Coming soon"
   },

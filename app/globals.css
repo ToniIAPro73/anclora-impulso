@@ -262,3 +262,9 @@
     }
   }
 }
+
+/* Access screens (ANCLORA_AUTH_LOGIN_SCREEN_CONTRACT): an error message must not force a scroll on short laptops. */
+@media (min-width: 1024px) and (max-height: 700px) {
+  .auth-screen:has([role='alert']) { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  .auth-card:has([role='alert']) .auth-header { padding-top: 0.5rem; padding-bottom: 0.25rem; }
+}
