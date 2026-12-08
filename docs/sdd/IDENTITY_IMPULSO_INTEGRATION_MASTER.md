@@ -136,7 +136,7 @@ Contrastando documentación (`.anclora/PRODUCTION_RUNTIME.md`, `README.md` desac
 
 ## 9. Plan de migración (Fases A–F)
 
-- **Fase A (Compatibilidad):** `ANCLORA_IDENTITY_ENABLED=false` (estado actual en producción).
+- **Modo productivo vigente:** `ANCLORA_IDENTITY_ENABLED=true` para el piloto directo aprobado; `ANCLORA_IDENTITY_PILOT_ALLOWED_SUBJECTS` limita el acceso. El registro público y el aprovisionamiento automático permanecen cerrados.
 - **Fase B (Integración OIDC):** Código desplegado con `ANCLORA_IDENTITY_ENABLED=true` y `ANCLORA_IDENTITY_ALLOW_LEGACY_AUTH=true`.
 - **Fase C (Pruebas con usuario sintético / QA):** Validar login, callback, PKCE, `nonce`, `state`, vinculación explícita y aislamiento de datos.
 - **Fase D (Migración controlada):** Usuarios existentes vinculan su cuenta autenticados o mediante migración explícita autorizada.
@@ -187,8 +187,8 @@ Contrastando documentación (`.anclora/PRODUCTION_RUNTIME.md`, `README.md` desac
 ## 15. Variables de entorno pendientes (solo nombres)
 
 - **Vercel (`anclora-identity`):** `IMPULSO_CLIENT_SECRET`, `IMPULSO_REDIRECT_URIS`.
-- **Render (`anclora-impulso` backend):** `ANCLORA_IDENTITY_ENABLED` (`false` por defecto), `ANCLORA_IDENTITY_ISSUER_URL`, `ANCLORA_IDENTITY_CLIENT_ID`, `ANCLORA_IDENTITY_CLIENT_SECRET`, `ANCLORA_IDENTITY_REDIRECT_URI`, `ANCLORA_IDENTITY_ALLOW_LEGACY_AUTH` (`true` por defecto), `ANCLORA_IDENTITY_AUTO_PROVISION` (`false` por defecto), `ANCLORA_IDENTITY_PILOT_ALLOWED_SUBJECTS` (`<issuer>|<sub>` separados por coma), `ANCLORA_IDENTITY_PILOT_BOOTSTRAP_EMAILS` (solo para primera admisión mediante vinculación explícita `/link/init`).
-- **Vercel (`anclora-impulso` frontend):** `NEXT_PUBLIC_ENABLE_ANCLORA_IDENTITY_AUTH` (`false` por defecto).
+- **Render (`anclora-impulso` backend):** `ANCLORA_IDENTITY_ENABLED` debe estar en `true` para una integración productiva aprobada; `ANCLORA_IDENTITY_ISSUER_URL`, `ANCLORA_IDENTITY_CLIENT_ID`, `ANCLORA_IDENTITY_CLIENT_SECRET`, `ANCLORA_IDENTITY_REDIRECT_URI`, `ANCLORA_IDENTITY_ALLOW_LEGACY_AUTH`, `ANCLORA_IDENTITY_AUTO_PROVISION` (`false` en el piloto), `ANCLORA_IDENTITY_PILOT_ALLOWED_SUBJECTS` (`<issuer>|<sub>` separados por coma), `ANCLORA_IDENTITY_PILOT_BOOTSTRAP_EMAILS` (solo para primera admisión mediante vinculación explícita `/link/init`). Configuración incompleta o allowlist inválida mantiene el acceso cerrado.
+- **Vercel (`anclora-impulso` frontend):** `NEXT_PUBLIC_ENABLE_ANCLORA_IDENTITY_AUTH=true` en Production para mostrar el método de acceso; Preview y Development se configuran de forma independiente.
 
 ### Control de acceso del piloto (fail-closed)
 - Si `ANCLORA_IDENTITY_PILOT_ALLOWED_SUBJECTS` y `ANCLORA_IDENTITY_PILOT_BOOTSTRAP_EMAILS` están vacías o contienen entradas inválidas, `readAncloraIdentityConfig()` devuelve `null` (Identity permanece deshabilitado en `/status`, `/login`, `/callback`, `/link/init` y `/oauth/exchange`).
@@ -204,8 +204,8 @@ Contrastando documentación (`.anclora/PRODUCTION_RUNTIME.md`, `README.md` desac
 4. `PROMOTE=FULL` en `anclora-identity` (`promote.yml`: `development → staging → production → main`).
 5. Verificar discovery en vivo (`https://anclora-identity.anclora.com/.well-known/openid-configuration`).
 6. Ejecutar backup de Neon y lanzar `.github/workflows/production-migrations.yml` en `anclora-impulso` para aplicar `20261113103000_add_identity_links` y verificar el ledger `_prisma_migrations`.
-7. En Render y Vercel (`anclora-impulso`), mantener inicialmente `ANCLORA_IDENTITY_ENABLED=false` y `NEXT_PUBLIC_ENABLE_ANCLORA_IDENTITY_AUTH=false` antes de promocionar el código, o configurar los secretos con `ANCLORA_IDENTITY_ALLOW_LEGACY_AUTH=true`.
+7. Configurar en Production las variables Identity para el entorno y los redirects aprobados, conservando el sujeto exacto de la allowlist y `ANCLORA_IDENTITY_AUTO_PROVISION=false`.
 8. `PROMOTE=FULL` en `anclora-impulso` (`promote.yml` ejecuta `BACKEND_COMPAT_GATE`, despliega `production` en Render y luego `main` en Vercel).
-9. Activar `ANCLORA_IDENTITY_ENABLED=true` (`ANCLORA_IDENTITY_ALLOW_LEGACY_AUTH=true`) y `NEXT_PUBLIC_ENABLE_ANCLORA_IDENTITY_AUTH=true` de forma controlada exclusivamente para el piloto.
+9. Desplegar con `ANCLORA_IDENTITY_ENABLED=true` y `NEXT_PUBLIC_ENABLE_ANCLORA_IDENTITY_AUTH=true`; la allowlist limita el piloto. No hay un requisito global de mantener Identity desactivado en producción.
 10. Ejecutar smoke test productivo con usuario autorizado (`tonipmi.test@gmail.com` / cuenta del propietario) y **verificar explícitamente la vinculación de cuenta (`POST /api/auth/anclora-identity/link/init` → callback → `IdentityLink` y auditoría `LINKED`) y la preservación del `userId` y datos previos** antes de abrir Identity a más usuarios.
 11. Si falla cualquier gate o la verificación de vinculación, rollback inmediato poniendo los flags a `false`.
