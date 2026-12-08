@@ -20,11 +20,6 @@ export interface AncloraIdentityClaims {
   applicationRoles: Record<string, string>;
 }
 
-export interface AncloraIdentityAccessDecision {
-  allowed: boolean;
-  reason: 'GROUP_OWNER' | 'APPLICATION_MEMBERSHIP' | 'NO_MEMBERSHIP';
-}
-
 type OpenIdClientModule = typeof import('openid-client', { with: { 'resolution-mode': 'import' } });
 type JoseModule = typeof import('jose', { with: { 'resolution-mode': 'import' } });
 type OpenIdConfiguration = Awaited<ReturnType<OpenIdClientModule['discovery']>>;
@@ -263,18 +258,6 @@ function asStringRecord(value: unknown): Record<string, string> {
     if (typeof v === 'string') result[k] = v;
   }
   return result;
-}
-
-export function resolveImpulsoIdentityAccess(
-  claims: Pick<AncloraIdentityClaims, 'platformRoles' | 'applicationMemberships'>,
-): AncloraIdentityAccessDecision {
-  if (claims.platformRoles.includes('GROUP_OWNER')) {
-    return { allowed: true, reason: 'GROUP_OWNER' };
-  }
-  if (claims.applicationMemberships.includes('anclora-impulso')) {
-    return { allowed: true, reason: 'APPLICATION_MEMBERSHIP' };
-  }
-  return { allowed: false, reason: 'NO_MEMBERSHIP' };
 }
 
 export async function exchangeAncloraIdentityCode(

@@ -463,12 +463,13 @@ describe('Anclora Identity OIDC Local HTTP E2E', () => {
     expect(nonceRes.cbRes.headers.location).toContain('reason=exchange');
   });
 
-  it('denies users without anclora-impulso membership or unverified email', async () => {
+  it('allows a verified allowlisted user without Identity application membership', async () => {
     nextClaims.application_memberships = ['data-lab'];
-    const deniedRes = await runOidcLoginFlow();
-    expect(deniedRes.cbRes.headers.location).toContain('reason=membership_required');
+    const directRes = await runOidcLoginFlow();
+    expect(directRes.cbRes.status).toBe(302);
+    expect(directRes.cbRes.headers.location).toContain('/auth/callback#code=');
 
-    nextClaims.application_memberships = ['anclora-impulso'];
+    nextClaims.application_memberships = [];
     nextClaims.email_verified = false;
     const unverifiedRes = await runOidcLoginFlow();
     expect(unverifiedRes.cbRes.headers.location).toContain('reason=email_not_verified');

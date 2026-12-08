@@ -19,7 +19,6 @@ import {
   createAncloraIdentityAuthorizationRequest,
   exchangeAncloraIdentityCode,
   readAncloraIdentityConfig,
-  resolveImpulsoIdentityAccess,
   resolvePilotCallbackAccess,
 } from '../services/oauth/anclora-identity.provider';
 import {
@@ -377,11 +376,6 @@ export async function ancloraIdentityCallback(req: Request, res: Response) {
       expectedNonce: transaction.nonce,
       codeVerifier: transaction.codeVerifier,
     });
-
-    const access = resolveImpulsoIdentityAccess(claims);
-    if (!access.allowed) {
-      throw new OAuthRefusal('membership_required');
-    }
 
     const hasActiveLink = await hasActiveIdentityLink(claims.issuer, claims.subject);
     const pilotAccess = resolvePilotCallbackAccess({

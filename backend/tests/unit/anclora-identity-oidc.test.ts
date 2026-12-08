@@ -5,7 +5,6 @@ import {
   buildCanonicalCallbackUrl,
   readAncloraIdentityConfig,
   readPilotAllowlist,
-  resolveImpulsoIdentityAccess,
   resolvePilotCallbackAccess,
 } from '../../src/services/oauth/anclora-identity.provider';
 import {
@@ -24,32 +23,22 @@ describe('Anclora Identity OIDC integration', () => {
     jest.restoreAllMocks();
   });
 
-  describe('resolveImpulsoIdentityAccess', () => {
-    it('allows GROUP_OWNER', () => {
-      expect(
-        resolveImpulsoIdentityAccess({
-          platformRoles: ['GROUP_OWNER'],
-          applicationMemberships: [],
-        }),
-      ).toEqual({ allowed: true, reason: 'GROUP_OWNER' });
-    });
-
-    it('allows explicit anclora-impulso application membership', () => {
-      expect(
-        resolveImpulsoIdentityAccess({
-          platformRoles: ['USER'],
-          applicationMemberships: ['anclora-impulso'],
-        }),
-      ).toEqual({ allowed: true, reason: 'APPLICATION_MEMBERSHIP' });
-    });
-
-    it('denies PLATFORM_ADMIN without anclora-impulso membership', () => {
-      expect(
-        resolveImpulsoIdentityAccess({
-          platformRoles: ['PLATFORM_ADMIN'],
-          applicationMemberships: ['data-lab'],
-        }),
-      ).toEqual({ allowed: false, reason: 'NO_MEMBERSHIP' });
+  describe('direct Identity admission', () => {
+    it('uses the local pilot allowlist rather than Identity memberships or platform roles', () => {
+      const prevSubjects = env.ancloraIdentityPilotAllowedSubjectsRaw;
+      env.ancloraIdentityPilotAllowedSubjectsRaw = 'https://anclora-identity.anclora.com|sub-pilot';
+      try {
+        expect(resolvePilotCallbackAccess({
+          issuer: 'https://anclora-identity.anclora.com',
+          subject: 'sub-pilot',
+          email: 'qa@example.test',
+          emailVerified: true,
+          isExplicitLink: false,
+          hasActiveLink: false,
+        })).toEqual({ allowed: true, mode: 'subject' });
+      } finally {
+        env.ancloraIdentityPilotAllowedSubjectsRaw = prevSubjects;
+      }
     });
 
     it('never grants local Impulso admin privilege from Identity roles alone', () => {
