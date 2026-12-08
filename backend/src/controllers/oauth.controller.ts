@@ -450,7 +450,7 @@ export async function ancloraIdentityLogout(req: Request, res: Response, next: (
     clearRefreshTokenCookie(res);
     const config = readAncloraIdentityConfig();
     const endSessionUrl = config
-      ? await buildAncloraIdentityLogoutUrl(config, `${frontendUrl()}/auth/login`)
+      ? await buildAncloraIdentityLogoutUrl(config, new URL('/', frontendUrl()).toString())
       : null;
 
     res.setHeader('Cache-Control', 'no-store');

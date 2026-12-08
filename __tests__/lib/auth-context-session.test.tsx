@@ -115,7 +115,7 @@ describe("session check vs profile load (R8)", () => {
   it("explicit logout still revokes the server session and records reason + origin", async () => {
     authApiMock.getCurrentUser.mockResolvedValue(USER)
     mount(); await settled()
-    act(() => ctx.logout())
+    await act(async () => { await ctx.logout() })
     expect(authApiMock.logout).toHaveBeenCalledWith({ reason: "user_action", origin: "auth-context.logout" })
     expect(screen.getByTestId("state").textContent).toBe("anonymous")
   })

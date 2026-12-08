@@ -1,5 +1,6 @@
 import { apiClient } from './client';
 import { clearAllOperationKeys } from '../idempotency';
+import { isAncloraIdentityEnabled } from '../auth/oauth';
 
 export interface User {
   id: string;
@@ -63,16 +64,20 @@ export const authApi = {
    * Explicit sign-out: revokes the server session with the tokens about to be cleared, then clears local state.
    * `reason`/`origin` are recorded (never tokens) so every logout can be attributed.
    */
-  logout(info: LogoutInfo = { reason: 'unspecified', origin: 'unspecified' }) {
+  logout(info: LogoutInfo = { reason: 'unspecified', origin: 'unspecified' }): Promise<string | null> {
     if (typeof console !== 'undefined') console.info('[auth] logout', { reason: info.reason, origin: info.origin });
-    // Fire-and-forget: revoke on the server using the tokens/cookie that are about to be cleared.
-    void apiClient.revokeSessionOnServer(info);
+    // Start revocation while credentials are still available, then clear the local session immediately.
+    const identityLogoutRequest = isAncloraIdentityEnabled()
+      ? apiClient.revokeAncloraIdentitySessionOnServer(info)
+      : null;
+    if (!identityLogoutRequest) void apiClient.revokeSessionOnServer(info);
     clearAllOperationKeys();
     apiClient.setToken(null);
     if (typeof window !== 'undefined') {
       localStorage.removeItem('refreshToken');
       sessionStorage.clear();
     }
+    return identityLogoutRequest ?? Promise.resolve(null);
   },
 
   /**

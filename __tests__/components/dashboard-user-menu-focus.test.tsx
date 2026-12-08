@@ -11,7 +11,7 @@ jest.mock("@/lib/contexts/language-context", () => ({
 }))
 
 jest.mock("@/lib/contexts/auth-context", () => ({
-  useAuth: () => ({ user: mockUser, logout: jest.fn() }),
+  useAuth: () => ({ user: mockUser, logout: jest.fn().mockResolvedValue(null) }),
 }))
 
 jest.mock("@/components/user-avatar", () => ({

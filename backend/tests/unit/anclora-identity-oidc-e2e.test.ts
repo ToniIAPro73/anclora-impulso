@@ -439,6 +439,10 @@ describe('Anclora Identity OIDC Local HTTP E2E', () => {
     expect(logoutRes.status).toBe(200);
     expect(logoutRes.body.ok).toBe(true);
     expect(logoutRes.body.endSessionUrl).toContain(`${issuerUrl}/session/end`);
+    const endSessionUrl = new URL(logoutRes.body.endSessionUrl as string);
+    expect(endSessionUrl.searchParams.get('post_logout_redirect_uri')).toBe(
+      new URL('/', env.frontendUrls[0]).toString(),
+    );
 
     const meAfterLogout = await request(app)
       .get('/api/auth/me')

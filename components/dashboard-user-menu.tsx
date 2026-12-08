@@ -85,8 +85,10 @@ export function DashboardUserMenu() {
         <DropdownMenuItem
           data-testid="logout"
           onClick={() => {
-            logout()
-            window.location.replace("/auth/login")
+            void logout().then(
+              (endSessionUrl) => window.location.replace(endSessionUrl ?? "/auth/login"),
+              () => window.location.replace("/auth/login"),
+            )
           }}
           className="rounded-xl px-3 py-2.5 text-red-600 focus:text-red-700 dark:text-red-300 dark:focus:text-red-200"
         >

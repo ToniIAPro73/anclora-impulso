@@ -76,8 +76,8 @@ describe("profile publication is bound to the identity that requested it (R8-B)"
     render(<AuthProvider><Probe /></AuthProvider>)
     await waitFor(() => expect(profiles.get).toHaveBeenCalledTimes(1))
 
-    auth.logout.mockImplementationOnce(() => { apiClient.setToken(null) })
-    act(() => ctx.logout())
+    auth.logout.mockImplementationOnce(async () => { apiClient.setToken(null); return null })
+    await act(async () => { await ctx.logout() })
     expect(state()).toBe("ready|none|null")
 
     await act(async () => { pendingA.resolve({ age: 30 }); await Promise.resolve() })

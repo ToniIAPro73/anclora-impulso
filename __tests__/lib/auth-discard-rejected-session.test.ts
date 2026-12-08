@@ -12,8 +12,51 @@ describe("authApi.discardRejectedSession / logout (R8)", () => {
 
   beforeEach(() => {
     localStorage.clear()
+    apiClient.setToken(null)
     jest.restoreAllMocks()
     jest.spyOn(console, "info").mockImplementation(() => undefined)
+  })
+
+  it("explicit logout starts Identity RP-initiated logout when the provider is enabled", async () => {
+    const previousFlag = process.env.NEXT_PUBLIC_ENABLE_ANCLORA_IDENTITY_AUTH
+    process.env.NEXT_PUBLIC_ENABLE_ANCLORA_IDENTITY_AUTH = "true"
+    const fetchMock = installFetch().mockResolvedValue({
+      ok: true,
+      json: async () => ({ endSessionUrl: "https://identity.example.test/session/end?client_id=impulso" }),
+    })
+    localStorage.setItem("refreshToken", "r1")
+    apiClient.setToken("a1")
+
+    try {
+      const logoutResult = authApi.logout({ reason: "user_action", origin: "unit-test" })
+      expect(localStorage.getItem("accessToken")).toBeNull()
+      expect(localStorage.getItem("refreshToken")).toBeNull()
+      await expect(logoutResult).resolves.toBe("https://identity.example.test/session/end?client_id=impulso")
+      expect(fetchMock).toHaveBeenCalledWith(
+        expect.stringMatching(/\/auth\/anclora-identity\/logout$/),
+        expect.objectContaining({ method: "POST", credentials: "include" }),
+      )
+    } finally {
+      if (previousFlag === undefined) delete process.env.NEXT_PUBLIC_ENABLE_ANCLORA_IDENTITY_AUTH
+      else process.env.NEXT_PUBLIC_ENABLE_ANCLORA_IDENTITY_AUTH = previousFlag
+    }
+  })
+
+  it("keeps local logout effective when Identity cannot return an end-session URL", async () => {
+    const previousFlag = process.env.NEXT_PUBLIC_ENABLE_ANCLORA_IDENTITY_AUTH
+    process.env.NEXT_PUBLIC_ENABLE_ANCLORA_IDENTITY_AUTH = "true"
+    installFetch().mockResolvedValue({ ok: false })
+    localStorage.setItem("refreshToken", "r1")
+    apiClient.setToken("a1")
+
+    try {
+      await expect(authApi.logout({ reason: "user_action", origin: "unit-test" })).resolves.toBeNull()
+      expect(localStorage.getItem("accessToken")).toBeNull()
+      expect(localStorage.getItem("refreshToken")).toBeNull()
+    } finally {
+      if (previousFlag === undefined) delete process.env.NEXT_PUBLIC_ENABLE_ANCLORA_IDENTITY_AUTH
+      else process.env.NEXT_PUBLIC_ENABLE_ANCLORA_IDENTITY_AUTH = previousFlag
+    }
   })
 
   it("clears the local session without sending any logout request", () => {

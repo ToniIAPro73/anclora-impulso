@@ -235,6 +235,33 @@ class ApiClient {
     }
   }
 
+  /** Revokes the local session and returns Identity's RP-initiated logout URL when configured. */
+  async revokeAncloraIdentitySessionOnServer(info?: { reason: string; origin: string }): Promise<string | null> {
+    if (typeof window === 'undefined') return null;
+    const legacyRefreshToken = localStorage.getItem('refreshToken');
+    try {
+      const response = await fetch(`${this.baseUrl}/auth/anclora-identity/logout`, {
+        method: 'POST',
+        keepalive: true,
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(this.token ? { Authorization: `Bearer ${this.token}` } : {}),
+        },
+        body: JSON.stringify({
+          ...(legacyRefreshToken ? { refreshToken: legacyRefreshToken } : {}),
+          ...(info ? { reason: info.reason, origin: info.origin } : {}),
+        }),
+      });
+      if (!response.ok) return null;
+      const body = (await response.json()) as { endSessionUrl?: unknown };
+      return typeof body.endSessionUrl === 'string' ? body.endSessionUrl : null;
+    } catch {
+      // Local logout remains complete if the API or Identity is unavailable.
+      return null;
+    }
+  }
+
   async get<T>(endpoint: string): Promise<T> {
     return this.request<T>(endpoint, { method: 'GET' });
   }

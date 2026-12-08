@@ -17,7 +17,7 @@ interface AuthContextType {
   login: (email: string, password: string) => Promise<void>
   signup: (email: string, password: string, fullName: string) => Promise<void>
   updateProfile: (nextProfile: Partial<UserProfile>) => Promise<void>
-  logout: () => void
+  logout: () => Promise<string | null>
   isLoading: boolean
 }
 
@@ -211,10 +211,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   const logout = () => {
-    authApi.logout({ reason: "user_action", origin: "auth-context.logout" })
+    const logoutRequest = authApi.logout({ reason: "user_action", origin: "auth-context.logout" })
     setIsLoading(false)
     setUser(null)
     setProfile(mergeUserProfile())
+    return logoutRequest
   }
 
   return (
