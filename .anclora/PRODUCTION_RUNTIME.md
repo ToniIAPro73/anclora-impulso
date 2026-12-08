@@ -150,6 +150,7 @@ Local development utilizes production storage buckets/services according to the 
 ## 6. Authentication Contract
 
 AUTH_PROVIDER=Session / JWT
+AUTH_LOGIN_SURFACE=single branded "Continue with Anclora Identity" entry when Identity is enabled; legacy credential UI is shown only when Identity is disabled
 AUTH_SCOPE=production
 
 ## 7. External Services & Integrations

@@ -88,6 +88,25 @@ export function LoginPageContent({ defaultEmail = "", defaultPassword = "" }: Lo
             <CardTitle className="text-sm font-bold leading-5 text-gray-900 dark:text-white">Anclora Impulso</CardTitle>
           </CardHeader>
           <CardContent className="px-6 pb-6 pt-0">
+            {isAncloraIdentityEnabled() ? (
+              <div className="space-y-4 pt-3">
+                {error && <p role="alert" className="rounded-2xl border border-red-200 bg-red-50 px-3 py-3 text-xs text-red-700 dark:border-red-400/20 dark:bg-red-950/30 dark:text-red-300">{error}</p>}
+                <Button
+                  type="button"
+                  onClick={handleAncloraIdentityLogin}
+                  disabled={isIdentityLoading}
+                  aria-busy={isIdentityLoading}
+                  className="h-12 w-full rounded-2xl bg-amber-400 text-sm font-semibold text-slate-950 hover:bg-amber-300 disabled:cursor-wait disabled:opacity-70"
+                >
+                  <ShieldCheck className="mr-2 h-5 w-5" aria-hidden="true" />
+                  {isIdentityLoading ? t.auth.identityConnecting : t.auth.identityContinue}
+                </Button>
+                <p className="text-center text-xs text-gray-500 dark:text-gray-400">
+                  Anclora Identity
+                </p>
+              </div>
+            ) : (
+              <>
             <form onSubmit={handleLogin} className="space-y-2.5" aria-label="Login form">
               <div className="space-y-1">
                 <Label htmlFor="email" className="text-xs font-medium text-gray-700 dark:text-gray-300">
@@ -224,6 +243,8 @@ export function LoginPageContent({ defaultEmail = "", defaultPassword = "" }: Lo
               </Link>
               {t.auth.legalSuffix}
             </p>
+              </>
+            )}
           </CardContent>
         </Card>
       </div>

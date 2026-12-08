@@ -13,6 +13,7 @@ const focus = "focus-visible:outline-none focus-visible:ring-2 focus-visible:rin
 export function AuthPreferences() {
   const { language, setLanguage, t } = useLanguage()
   const next = language === "es" ? "en" : "es"
+  const nextLabel = next === "es" ? t.settings.spanish : t.settings.english
 
   return (
     <div className="flex items-center gap-2">
@@ -20,11 +21,11 @@ export function AuthPreferences() {
       <button
         type="button"
         onClick={() => setLanguage(next)}
-        aria-label={`${t.settings.language}: ${next === "es" ? t.settings.spanish : t.settings.english}`}
-        className={cn(pill, focus, "gap-2 px-3 text-xs font-bold text-gray-700 dark:text-gray-200")}
+        aria-label={`${t.settings.language}: ${language === "es" ? t.settings.spanish : t.settings.english} → ${nextLabel}`}
+        title={`${t.settings.language}: ${language === "es" ? t.settings.spanish : t.settings.english} → ${nextLabel}`}
+        className={cn(pill, focus, "w-10 justify-center text-gray-700 dark:text-gray-200")}
       >
         <Globe className="h-3.5 w-3.5 text-orange-500" aria-hidden="true" />
-        {language === "es" ? t.settings.spanish : t.settings.english}
       </button>
     </div>
   )
