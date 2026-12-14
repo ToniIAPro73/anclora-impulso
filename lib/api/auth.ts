@@ -43,7 +43,13 @@ export interface LogoutInfo {
   origin: string;
 }
 
+export type IdentityStatus = { enabled: boolean; allowLegacyAuth?: boolean; registerUrl?: string | null; recoverUrl?: string | null };
+
 export const authApi = {
+  async identityStatus(): Promise<IdentityStatus> {
+    return apiClient.get<IdentityStatus>('/auth/anclora-identity/status');
+  },
+
   async register(data: RegisterData): Promise<AuthResponse> {
     const response = await apiClient.post<AuthResponse>('/auth/register', data);
     storeSession(response);

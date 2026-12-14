@@ -237,6 +237,8 @@ export function ancloraIdentityStatus(_req: Request, res: Response) {
   res.json({
     enabled: Boolean(config),
     allowLegacyAuth: env.ancloraIdentityAllowLegacyAuth,
+    // Where a person recovers the password of their Anclora Identity account (the local password has no self-service reset).
+    recoverUrl: config ? `${config.issuerUrl.replace(/\/+$/, '')}/password/recover` : null,
     // Only offered in general availability: where a person without an Identity account can create one (verified e-mail).
     // Creating it grants nothing here; it still has to be linked explicitly from a signed-in local account.
     registerUrl:
