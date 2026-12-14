@@ -101,7 +101,9 @@ export async function redeemOAuthHandoff(
         select: { issuer: true, subject: true },
       });
       if (!activeLink) return null;
+      // In general availability the explicit link IS the authorization (checked above); the pilot allow-list only gates the pilot.
       const allowed =
+        env.ancloraIdentityAccessMode === 'general' ||
         isPilotSubjectAuthorized(activeLink.issuer, activeLink.subject) ||
         isPilotBootstrapEmailAuthorized(user.email);
       if (!allowed) return null;
