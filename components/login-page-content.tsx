@@ -7,6 +7,7 @@ import { useEffect, useState } from "react"
 import { Eye, EyeOff, Mail, Github, ShieldCheck } from "lucide-react"
 
 import { BrandLogo } from "@/components/brand-logo"
+import { StatusFlag } from "@/components/ui/status-flag"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -37,6 +38,8 @@ export function LoginPageContent({ defaultEmail = "", defaultPassword = "" }: Lo
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [isIdentityLoading, setIsIdentityLoading] = useState(false)
+  // Incidents of the Anclora Identity action are shown as a status flag next to the button, never as a block that resizes the card.
+  const [identityError, setIdentityError] = useState<string | null>(null)
   // The server decides whether the local password form is offered next to Anclora Identity.
   const [allowLocalLogin, setAllowLocalLogin] = useState(false)
   const router = useRouter()
@@ -52,10 +55,11 @@ export function LoginPageContent({ defaultEmail = "", defaultPassword = "" }: Lo
   const handleAncloraIdentityLogin = async () => {
     setIsIdentityLoading(true)
     setError(null)
+    setIdentityError(null)
     try {
       await signInWithAncloraIdentity()
     } catch (error: unknown) {
-      setError(error instanceof Error ? error.message : t.auth.error)
+      setIdentityError(t.auth.error)
       setIsIdentityLoading(false)
     }
   }
@@ -170,17 +174,19 @@ export function LoginPageContent({ defaultEmail = "", defaultPassword = "" }: Lo
           <CardContent className="px-6 pb-6 pt-0">
             {isAncloraIdentityEnabled() ? (
               <div className="space-y-4 pt-3">
-                {error && <p role="alert" className="rounded-2xl border border-red-200 bg-red-50 px-3 py-3 text-xs text-red-700 dark:border-red-400/20 dark:bg-red-950/30 dark:text-red-300">{error}</p>}
+                <div className="ac-status-flag-anchor">
                 <Button
                   type="button"
                   onClick={handleAncloraIdentityLogin}
                   disabled={isIdentityLoading}
                   aria-busy={isIdentityLoading}
-                  className="h-12 w-full rounded-2xl bg-amber-400 text-sm font-semibold text-slate-950 hover:bg-amber-300 disabled:cursor-wait disabled:opacity-70"
+                  className="h-12 w-full rounded-2xl px-10 bg-amber-400 text-sm font-semibold text-slate-950 hover:bg-amber-300 disabled:cursor-wait disabled:opacity-70"
                 >
                   <ShieldCheck className="mr-2 h-5 w-5" aria-hidden="true" />
                   {isIdentityLoading ? t.auth.identityConnecting : t.auth.identityContinue}
                 </Button>
+                {identityError && <StatusFlag testId="identity-flag" title={t.auth.identityNoticeTitle} message={identityError} />}
+                </div>
                 <p className="text-center text-xs text-gray-500 dark:text-gray-400">
                   Anclora Identity
                 </p>

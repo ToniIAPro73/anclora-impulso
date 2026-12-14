@@ -69,6 +69,7 @@
     "privacy": "Privacy policy",
     "legalSuffix": ".",
     "identityContinue": "Continue with Anclora Identity",
+    "identityNoticeTitle": "Anclora Identity notice",
     "localAccess": "Or sign in with your password",
     "forgotIdentity": "Sign in with Anclora Identity if you already linked your account: you can recover your password there.",
     "forgotIdentityRecover": "Recover your Anclora Identity password",
