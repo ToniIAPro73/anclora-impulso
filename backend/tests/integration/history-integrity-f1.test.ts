@@ -149,7 +149,8 @@ describe('F1 catalogue: exercises with history are archived, never deleted', () 
     const archivedBefore = await prisma.exercise.findMany({ where: { archivedAt: { not: null } }, select: { id: true } });
     try {
       await syncExerciseCatalog(prisma, [...new Set(all.map((e) => e.name))].map((name) => ({ name })) as never);
-      const rows = await prisma.exercise.findMany({ where: { name: original.name }, orderBy: { createdAt: 'asc' } });
+      // Same total order as the sync itself (createdAt, then id): two rows created in the same millisecond tie on createdAt alone.
+      const rows = await prisma.exercise.findMany({ where: { name: original.name }, orderBy: [{ createdAt: 'asc' }, { id: 'asc' }] });
       expect(rows).toHaveLength(2);
       expect(rows[0].archivedAt).toBeNull();
       expect(rows[1].archivedAt).not.toBeNull();
