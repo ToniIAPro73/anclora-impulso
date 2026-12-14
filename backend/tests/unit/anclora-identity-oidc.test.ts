@@ -41,6 +41,47 @@ describe('Anclora Identity OIDC integration', () => {
       }
     });
 
+    describe('general availability (ANCLORA_IDENTITY_ACCESS_MODE=general)', () => {
+      const issuer = 'https://anclora-identity.anclora.com';
+      const base = { issuer, subject: 'sub-anyone', email: 'anyone@example.test', emailVerified: true, hasActiveLink: false };
+      const withMode = <T,>(mode: 'pilot' | 'general', fn: () => T): T => {
+        const prev = env.ancloraIdentityAccessMode;
+        env.ancloraIdentityAccessMode = mode;
+        try { return fn(); } finally { env.ancloraIdentityAccessMode = prev; }
+      };
+
+      it('defaults to the fail-closed pilot: a subject outside the allow-list is denied', () => {
+        expect(withMode('pilot', () => resolvePilotCallbackAccess({ ...base, isExplicitLink: true }))).toEqual({ allowed: false, mode: 'denied' });
+      });
+
+      it('admits any Identity account to the callback, which still grants nothing by itself', () => {
+        expect(withMode('general', () => resolvePilotCallbackAccess({ ...base, isExplicitLink: false }))).toEqual({ allowed: true, mode: 'general' });
+        expect(withMode('general', () => resolvePilotCallbackAccess({ ...base, isExplicitLink: true }))).toEqual({ allowed: true, mode: 'general' });
+      });
+
+      it('refuses an explicit link when the Identity e-mail is not verified', () => {
+        expect(withMode('general', () => resolvePilotCallbackAccess({ ...base, emailVerified: false, isExplicitLink: true }))).toEqual({ allowed: false, mode: 'denied' });
+      });
+
+      it('never auto-provisions, even if the pilot-only auto-provision switch is on', async () => {
+        const prevAuto = env.ancloraIdentityAutoProvision;
+        const prevMode = env.ancloraIdentityAccessMode;
+        env.ancloraIdentityAutoProvision = true;
+        env.ancloraIdentityAccessMode = 'general';
+        try {
+          jest.spyOn(prisma.identityLink, 'findUnique').mockResolvedValue(null);
+          jest.spyOn(prisma.user, 'findMany').mockResolvedValue([] as never);
+          const transaction = jest.spyOn(prisma, '$transaction');
+          await expect(resolveIdentityLogin({ issuer, subject: 'sub-brand-new', email: 'new@anclora.es', fullName: 'New User' }))
+            .rejects.toMatchObject({ code: 'account_conflict' });
+          expect(transaction).not.toHaveBeenCalled();
+        } finally {
+          env.ancloraIdentityAutoProvision = prevAuto;
+          env.ancloraIdentityAccessMode = prevMode;
+        }
+      });
+    });
+
     it('never grants local Impulso admin privilege from Identity roles alone', () => {
       expect(isAdminUserId('11111111-1111-1111-1111-111111111111')).toBe(false);
     });

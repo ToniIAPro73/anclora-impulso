@@ -11,8 +11,14 @@ type AuthErrorPageProps = {
 const REASON_MESSAGES: Record<string, string> = {
   pilot_access_denied:
     "El acceso mediante Anclora Identity está restringido al piloto autorizado.",
+  link_requires_original_method:
+    "Esta cuenta de Anclora Identity aún no está vinculada a tu cuenta de Impulso. Inicia sesión con tu método habitual (correo y contraseña, Google o GitHub) y vincúlala desde tu perfil.",
   link_requires_explicit_link:
     "Ya existe una cuenta local con este correo. Inicia sesión con tu método original y vincula Anclora Identity desde tu perfil.",
+  ambiguous_email:
+    "Hay más de una cuenta asociada a este correo, por lo que no se puede identificar la tuya. Contacta con soporte.",
+  identity_invalid:
+    "No se pudo validar tu identidad en Anclora Identity. Inténtalo de nuevo.",
   email_not_verified:
     "Tu correo electrónico en el proveedor de identidad no está verificado.",
   unavailable:
@@ -22,7 +28,7 @@ const REASON_MESSAGES: Record<string, string> = {
   account_disabled:
     "Esta cuenta se encuentra deshabilitada.",
   account_conflict:
-    "No se pudo asociar la identidad externa por un conflicto con otra cuenta.",
+    "Esta cuenta de Anclora Identity no está vinculada a ninguna cuenta de Impulso y no se crean cuentas nuevas desde aquí. Si ya tienes cuenta, entra con tu método habitual y vincúlala desde tu perfil.",
   access_denied:
     "Se canceló la autorización en el proveedor de identidad.",
   retry:

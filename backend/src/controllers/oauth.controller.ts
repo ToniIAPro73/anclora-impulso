@@ -237,6 +237,12 @@ export function ancloraIdentityStatus(_req: Request, res: Response) {
   res.json({
     enabled: Boolean(config),
     allowLegacyAuth: env.ancloraIdentityAllowLegacyAuth,
+    // Only offered in general availability: where a person without an Identity account can create one (verified e-mail).
+    // Creating it grants nothing here; it still has to be linked explicitly from a signed-in local account.
+    registerUrl:
+      config && env.ancloraIdentityAccessMode === 'general'
+        ? `${config.issuerUrl.replace(/\/+$/, '')}/register/${encodeURIComponent(config.clientId)}`
+        : null,
   });
 }
 

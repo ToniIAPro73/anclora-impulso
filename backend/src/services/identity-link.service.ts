@@ -99,7 +99,8 @@ export async function resolveIdentityLogin(input: {
     throw new OAuthRefusal('link_requires_original_method');
   }
 
-  if (!env.ancloraIdentityAutoProvision) {
+  // Auto-provisioning is a pilot-only switch: in general availability an unlinked Identity account never creates a user.
+  if (!env.ancloraIdentityAutoProvision || env.ancloraIdentityAccessMode === 'general') {
     throw new OAuthRefusal('account_conflict');
   }
 
@@ -297,6 +298,8 @@ export async function isLocalUserEligibleForPilot(userId: string, issuer: string
     select: { email: true, disabledAt: true },
   });
   if (!user || user.disabledAt) return false;
+  // General availability: any enabled local user may link their own Identity account (never by e-mail, never automatically).
+  if (env.ancloraIdentityAccessMode === 'general') return true;
 
   const activeLink = await prisma.identityLink.findFirst({
     where: { userId, issuer, revokedAt: null },

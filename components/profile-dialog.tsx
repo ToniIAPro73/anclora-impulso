@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label"
 import { Badge } from "@/components/ui/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { UserAvatar } from "@/components/user-avatar"
+import { AncloraIdentityAccess } from "@/components/anclora-identity-access"
 import { useAuth } from "@/lib/contexts/auth-context"
 import { useLanguage } from "@/lib/contexts/language-context"
 import { buildRecommendedPlan, calculateBmi, interpretBmi, type ProfileSex } from "@/lib/user-profile"
@@ -356,6 +357,8 @@ export function ProfileDialog({ children, open: controlledOpen, onOpenChange }: 
                 </div>
               </section>
             </div>
+
+            <AncloraIdentityAccess />
 
             <div className="mt-2 rounded-[18px] border border-slate-200/80 bg-[linear-gradient(160deg,rgba(255,255,255,0.96),rgba(241,245,249,0.96))] p-3 shadow-sm dark:border-slate-800/80 dark:bg-[linear-gradient(160deg,rgba(15,23,42,0.95),rgba(30,41,59,0.86))] max-lg:sticky max-lg:bottom-0 max-lg:z-10 max-lg:-mx-1 max-lg:border-t max-lg:border-slate-200/80 max-lg:pb-[calc(env(safe-area-inset-bottom,0px)+0.5rem)] dark:max-lg:border-slate-800/80">
                 <div className="flex flex-col items-start justify-between gap-2 sm:flex-row">

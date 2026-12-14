@@ -113,8 +113,8 @@
     "thisWeek": "this week",
     "avgWorkoutTime": "Avg Workout Time",
     "perWorkout": "Per workout",
-    "strengthGain": "Strength Gain"
-    ,"achievementsLabel": "Achievements",
+    "strengthGain": "Strength Gain",
+    "achievementsLabel": "Achievements",
     "thisMonth": "This Month",
     "thisMonthWorkouts": "Workouts",
     "nutritionToday": "Nutrition Today",
@@ -438,5 +438,22 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System"
+  },
+  "identityAccess": {
+    "title": "Anclora Identity",
+    "description": "Sign in with your personal Anclora account. Your account, data and permissions do not change and you can keep signing in as before.",
+    "linked": "Linked",
+    "notLinked": "Not linked",
+    "linkButton": "Link Anclora Identity",
+    "linking": "Connecting…",
+    "unlinkButton": "Unlink",
+    "unlinking": "Unlinking…",
+    "linkHint": "When linking, sign in with your Anclora Identity account (it may use a different e-mail). It is never linked just because the e-mail matches.",
+    "createAccount": "Create an Anclora Identity account",
+    "noAccountYet": "Don't have one yet?",
+    "unlinkConfirm": "Unlink your Anclora Identity account? You will keep signing in with your current method.",
+    "unlinkBlocked": "You cannot unlink it because it is your only way to sign in.",
+    "error": "The operation could not be completed. Please try again.",
+    "linkedAs": "Linked account:"
   }
 }

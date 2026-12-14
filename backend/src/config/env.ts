@@ -63,6 +63,10 @@ export const env = {
   ancloraIdentityClientSecret: (process.env.ANCLORA_IDENTITY_CLIENT_SECRET || '').trim(),
   ancloraIdentityRedirectUri: (process.env.ANCLORA_IDENTITY_REDIRECT_URI || '').trim(),
   ancloraIdentityAllowLegacyAuth: process.env.ANCLORA_IDENTITY_ALLOW_LEGACY_AUTH !== 'false',
+  // Rollout stage of Identity sign-in. `pilot` (default, fail-closed): only the allow-listed subjects/e-mails may use it.
+  // `general`: every existing local user may link their own Identity account and sign in with it, but nothing is ever
+  // granted automatically (no e-mail linking, no auto-provisioning, e-mail must be verified). Revert = set back to `pilot`.
+  ancloraIdentityAccessMode: (process.env.ANCLORA_IDENTITY_ACCESS_MODE === 'general' ? 'general' : 'pilot') as 'pilot' | 'general',
   ancloraIdentityAutoProvision: process.env.ANCLORA_IDENTITY_AUTO_PROVISION === 'true',
   ancloraIdentityPilotAllowedSubjectsRaw: (process.env.ANCLORA_IDENTITY_PILOT_ALLOWED_SUBJECTS || '').trim(),
   ancloraIdentityPilotBootstrapEmailsRaw: (process.env.ANCLORA_IDENTITY_PILOT_BOOTSTRAP_EMAILS || '').trim(),

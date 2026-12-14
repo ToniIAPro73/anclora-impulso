@@ -144,7 +144,13 @@ export function resolvePilotCallbackAccess(input: {
   emailVerified: boolean;
   isExplicitLink: boolean;
   hasActiveLink: boolean;
-}): { allowed: boolean; mode: 'subject' | 'bootstrap_link' | 'bootstrap_linked' | 'denied' } {
+}): { allowed: boolean; mode: 'general' | 'subject' | 'bootstrap_link' | 'bootstrap_linked' | 'denied' } {
+  if (env.ancloraIdentityAccessMode === 'general') {
+    // General availability still grants nothing by itself: the caller links only on an explicit, authenticated request
+    // and an unlinked sign-in is refused downstream. An explicit link additionally requires a verified Identity e-mail.
+    if (input.isExplicitLink && !input.emailVerified) return { allowed: false, mode: 'denied' };
+    return { allowed: true, mode: 'general' };
+  }
   const allowlist = readPilotAllowlist();
   if (!allowlist.valid) {
     return { allowed: false, mode: 'denied' };
@@ -175,7 +181,7 @@ export function readAncloraIdentityConfig(): AncloraIdentityConfig | null {
   ) {
     return null;
   }
-  if (!readPilotAllowlist().valid) {
+  if (env.ancloraIdentityAccessMode !== 'general' && !readPilotAllowlist().valid) {
     return null;
   }
   return {

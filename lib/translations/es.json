@@ -113,8 +113,8 @@
     "thisWeek": "esta semana",
     "avgWorkoutTime": "Tiempo Promedio",
     "perWorkout": "Por entrenamiento",
-    "strengthGain": "Ganancia de Fuerza"
-    ,"achievementsLabel": "Logros",
+    "strengthGain": "Ganancia de Fuerza",
+    "achievementsLabel": "Logros",
     "thisMonth": "Este Mes",
     "thisMonthWorkouts": "Entrenamientos",
     "nutritionToday": "Nutrición Hoy",
@@ -438,5 +438,22 @@
     "light": "Claro",
     "dark": "Oscuro",
     "system": "Sistema"
+  },
+  "identityAccess": {
+    "title": "Anclora Identity",
+    "description": "Entra con tu cuenta personal de Anclora. Tu cuenta, tus datos y tus permisos no cambian y puedes seguir entrando como hasta ahora.",
+    "linked": "Vinculada",
+    "notLinked": "Sin vincular",
+    "linkButton": "Vincular Anclora Identity",
+    "linking": "Conectando…",
+    "unlinkButton": "Desvincular",
+    "unlinking": "Desvinculando…",
+    "linkHint": "Al vincular, inicia sesión con tu cuenta de Anclora Identity (puede tener otro correo). Nunca se vincula solo por coincidir el correo.",
+    "createAccount": "Crear cuenta de Anclora Identity",
+    "noAccountYet": "¿Aún no tienes una?",
+    "unlinkConfirm": "¿Desvincular tu cuenta de Anclora Identity? Seguirás entrando con tu método actual.",
+    "unlinkBlocked": "No puedes desvincularla porque es tu único método de acceso.",
+    "error": "No se pudo completar la operación. Inténtalo de nuevo.",
+    "linkedAs": "Cuenta vinculada:"
   }
 }
