@@ -7,7 +7,8 @@
  *
  * Safety: DATABASE_URL must be set in the shell and its host must start with --target-endpoint. Only e-mails of the form
  * `qa.impulso*@anclora.local` are accepted, so the script can never touch or shadow a real person. The user has no
- * password (sign-in is through Anclora Identity only) and no personal data. Idempotent: an existing user with that exact
+ * password unless `--password-env NAME` names an environment variable holding one (used for the QA user that proves the
+ * explicit link flow from a local session; the value is never printed) and no personal data. Idempotent: an existing user with that exact
  * e-mail is reported, never modified. Prints the outcome only, never the URL.
  */
 function arg(name: string): string | undefined {
@@ -28,6 +29,7 @@ async function main() {
   const email = arg('email')?.trim().toLowerCase();
   const name = arg('name')?.trim();
   const operator = arg('operator');
+  const passwordEnv = arg('password-env');
   const targetEndpoint = arg('target-endpoint');
   if (!email || !name || !operator || !targetEndpoint) {
     fail('usage: --email qa.impulso*@anclora.local --name "<name>" --operator "<who/why>" --target-endpoint <ep-...>');
@@ -44,6 +46,13 @@ async function main() {
     fail('DATABASE_URL host does not match --target-endpoint');
   }
 
+  let passwordHash: string | undefined;
+  if (passwordEnv) {
+    const password = process.env[passwordEnv];
+    if (!password || password.length < 12) fail(`environment variable ${passwordEnv} must hold a password of at least 12 characters`);
+    passwordHash = await (await import('../../src/utils/password')).hashPassword(password);
+  }
+
   const { prisma } = await import('../../src/config/database');
   try {
     const existing = await prisma.user.findUnique({ where: { email }, select: { id: true, disabledAt: true } });
@@ -51,7 +60,7 @@ async function main() {
       console.log(JSON.stringify({ targetEndpoint, outcome: 'ALREADY_EXISTS', userId: existing.id, disabled: Boolean(existing.disabledAt) }));
       return;
     }
-    const created = await prisma.user.create({ data: { email, fullName: name }, select: { id: true } });
+    const created = await prisma.user.create({ data: { email, fullName: name, ...(passwordHash ? { passwordHash } : {}) }, select: { id: true } });
     console.log(JSON.stringify({ targetEndpoint, outcome: 'CREATED', userId: created.id, operator }));
   } finally {
     await prisma.$disconnect();
