@@ -182,9 +182,15 @@ export function LoginPageContent() {
                 </Button>
                 {identityError && <StatusFlag testId="identity-flag" title={t.auth.identityNoticeTitle} message={identityError} />}
                 </div>
-                <p className="text-center text-xs text-gray-500 dark:text-gray-400">
-                  Anclora Identity
-                </p>
+                <nav aria-label="Anclora Identity" className="space-y-1 text-center text-xs text-gray-600 dark:text-gray-300">
+                  <p>
+                    {t.auth.identityNoAccount}{" "}
+                    <a className="font-semibold underline underline-offset-2" href="https://anclora-identity.anclora.com/register/anclora-impulso">{t.auth.identityRegister}</a>
+                  </p>
+                  <p>
+                    <a className="font-semibold underline underline-offset-2" href="https://anclora-identity.anclora.com/password/recover?client_id=anclora-impulso">{t.auth.forgotPassword}</a>
+                  </p>
+                </nav>
                 {allowLocalLogin && (
                   <div data-testid="local-login">
                     <div className="mb-3 flex items-center gap-3">

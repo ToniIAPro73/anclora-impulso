@@ -74,6 +74,8 @@
     "forgotIdentity": "Entra con Anclora Identity si ya vinculaste tu cuenta: allí puedes recuperar tu contraseña.",
     "forgotIdentityRecover": "Recuperar la contraseña de Anclora Identity",
     "forgotNotLinked": "Si aún no has vinculado tu cuenta, escribe a soporte para restablecer la contraseña local:",
+    "identityNoAccount": "¿Aún sin cuenta?",
+    "identityRegister": "Créala con tu correo",
     "identityConnecting": "Conectando con Anclora Identity...",
     "socialAccess": "Acceso social",
     "google": "Google",

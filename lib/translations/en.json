@@ -74,6 +74,8 @@
     "forgotIdentity": "Sign in with Anclora Identity if you already linked your account: you can recover your password there.",
     "forgotIdentityRecover": "Recover your Anclora Identity password",
     "forgotNotLinked": "If you have not linked your account yet, contact support to reset your local password:",
+    "identityNoAccount": "No account yet?",
+    "identityRegister": "Create one with your e-mail",
     "identityConnecting": "Connecting to Anclora Identity...",
     "socialAccess": "Social access",
     "google": "Google",
