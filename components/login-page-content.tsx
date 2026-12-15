@@ -26,14 +26,9 @@ import { useLanguage } from "@/lib/contexts/language-context"
 import { uiMotion } from "@/lib/ui-motion"
 import { cn } from "@/lib/utils"
 
-type LoginPageContentProps = {
-  defaultEmail?: string
-  defaultPassword?: string
-}
-
-export function LoginPageContent({ defaultEmail = "", defaultPassword = "" }: LoginPageContentProps) {
-  const [email, setEmail] = useState(defaultEmail)
-  const [password, setPassword] = useState(defaultPassword)
+export function LoginPageContent() {
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
