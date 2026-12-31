@@ -31,7 +31,8 @@ interface NavigationProps {
 export function Navigation({ isCollapsed, setIsCollapsed }: NavigationProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const pathname = usePathname() ?? ""
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
+  const navAriaLabel = language === "es" ? "Navegación principal" : "Main navigation"
 
   const navigationItems = [
     { name: t.navigation.dashboard, href: "/dashboard", icon: Home },
@@ -54,6 +55,7 @@ export function Navigation({ isCollapsed, setIsCollapsed }: NavigationProps) {
   return (
     <>
       <nav
+        aria-label={navAriaLabel}
         className={cn(
           "hidden lg:flex lg:fixed lg:inset-y-0 lg:z-40 lg:flex-col lg:border-r lg:border-orange-200/70 lg:bg-[linear-gradient(180deg,rgba(255,255,255,0.82),rgba(255,247,237,0.76))] lg:backdrop-blur-xl dark:lg:border-orange-400/10 dark:lg:bg-[linear-gradient(180deg,rgba(2,6,23,0.94),rgba(3,7,32,0.92))]",
           "transition-[width,padding] duration-300",
@@ -67,7 +69,7 @@ export function Navigation({ isCollapsed, setIsCollapsed }: NavigationProps) {
             aria-label={isCollapsed ? t.navigation.expandSidebar : t.navigation.collapseSidebar}
             title={isCollapsed ? t.navigation.expandSidebar : t.navigation.collapseSidebar}
             className={cn(
-              "absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-xl border border-orange-200/80 bg-white/90 text-slate-600 shadow-sm dark:border-orange-400/10 dark:bg-slate-900/80 dark:text-slate-300",
+              "absolute right-4 top-4 flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-orange-200/80 bg-white/90 text-slate-600 shadow-sm dark:border-orange-400/10 dark:bg-slate-900/80 dark:text-slate-300",
               uiMotion.frame,
             )}
           >
@@ -96,7 +98,7 @@ export function Navigation({ isCollapsed, setIsCollapsed }: NavigationProps) {
                 <span className="block">Anclora</span>
                 <span className="block">Impulso</span>
               </p>
-              <p className="mt-2 text-[10px] uppercase tracking-[0.22em] text-orange-600/80 dark:text-orange-300/80">
+              <p className="mt-2 text-[10px] uppercase tracking-[0.22em] text-orange-700 dark:text-orange-300">
                 Momentum Fitness
               </p>
             </div>
@@ -115,13 +117,14 @@ export function Navigation({ isCollapsed, setIsCollapsed }: NavigationProps) {
               <Link
                 key={item.name}
                 href={item.href}
+                aria-current={isActive ? "page" : undefined}
                 title={isCollapsed ? item.name : undefined}
                 className={cn(
-                  "group flex items-center rounded-2xl border px-3 py-2.5 text-[13px] font-medium transition-all",
+                  "group flex min-h-[44px] items-center rounded-2xl border px-3 py-2.5 text-[13px] font-medium transition-all",
                   uiMotion.frame,
                   isCollapsed ? "justify-center" : "gap-3",
                   isActive
-                    ? "border-orange-300/80 bg-gradient-to-r from-orange-500 to-red-500 text-white shadow-[0_18px_32px_-22px_rgba(239,68,68,0.7)]"
+                    ? "border-orange-700/40 bg-[#C2410C] text-white shadow-[0_18px_32px_-22px_rgba(194,65,12,0.55)] dark:border-orange-400/50 dark:bg-[#FF6A00] dark:text-[#1A1C2B]"
                     : "border-transparent bg-white/60 text-slate-700 hover:border-orange-200/80 hover:bg-white/90 dark:bg-slate-900/40 dark:text-slate-200 dark:hover:border-orange-400/15 dark:hover:bg-slate-900/70",
                 )}
               >
@@ -146,7 +149,7 @@ export function Navigation({ isCollapsed, setIsCollapsed }: NavigationProps) {
             <BrandLogo size={42} priority className="rounded-2xl" />
             <div>
               <p className="text-base font-bold text-slate-900 dark:text-white">Anclora Impulso</p>
-              <p className="text-[10px] uppercase tracking-[0.22em] text-orange-600/80 dark:text-orange-300/80">
+              <p className="text-[10px] uppercase tracking-[0.22em] text-orange-700 dark:text-orange-300">
                 Momentum Fitness
               </p>
             </div>
@@ -158,14 +161,17 @@ export function Navigation({ isCollapsed, setIsCollapsed }: NavigationProps) {
             title={isMobileMenuOpen ? t.navigation.collapseSidebar : t.navigation.expandSidebar}
             aria-expanded={isMobileMenuOpen}
             onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-            className="rounded-2xl bg-white/80 dark:bg-slate-950/70"
+            className="h-11 w-11 min-h-[44px] min-w-[44px] rounded-2xl bg-white/80 dark:bg-slate-950/70"
           >
             {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
         </div>
 
         {isMobileMenuOpen && (
-          <div className="fixed inset-x-0 top-[73px] bottom-0 z-40 overflow-y-auto border-t border-orange-200/70 bg-white/95 px-4 py-4 backdrop-blur-xl dark:border-orange-400/10 dark:bg-slate-950/95">
+          <nav
+            aria-label={navAriaLabel}
+            className="fixed inset-x-0 top-[73px] bottom-0 z-40 overflow-y-auto border-t border-orange-200/70 bg-white/95 px-4 py-4 backdrop-blur-xl dark:border-orange-400/10 dark:bg-slate-950/95"
+          >
             <div className="mx-auto flex w-full max-w-md flex-col gap-3 pb-6">
               {navigationItems.map((item) => {
                 const isActive = pathname === item.href || pathname.startsWith(item.href + "/")
@@ -174,12 +180,13 @@ export function Navigation({ isCollapsed, setIsCollapsed }: NavigationProps) {
                   <Link
                     key={item.name}
                     href={item.href}
+                    aria-current={isActive ? "page" : undefined}
                     onClick={() => setIsMobileMenuOpen(false)}
                     className={cn(
-                      "flex items-center gap-3 rounded-2xl border px-4 py-3.5 text-sm font-medium transition-all",
+                      "flex min-h-[44px] items-center gap-3 rounded-2xl border px-4 py-3.5 text-sm font-medium transition-all",
                       uiMotion.frame,
                       isActive
-                        ? "border-orange-300/80 bg-gradient-to-r from-orange-500 to-red-500 text-white shadow-[0_18px_32px_-22px_rgba(239,68,68,0.7)]"
+                        ? "border-orange-700/40 bg-[#C2410C] text-white shadow-[0_18px_32px_-22px_rgba(194,65,12,0.55)] dark:border-orange-400/50 dark:bg-[#FF6A00] dark:text-[#1A1C2B]"
                         : "border-transparent bg-white/70 text-slate-700 hover:border-orange-200/80 hover:bg-white dark:bg-slate-900/40 dark:text-slate-200 dark:hover:border-orange-400/15 dark:hover:bg-slate-900/70",
                     )}
                   >
@@ -189,7 +196,7 @@ export function Navigation({ isCollapsed, setIsCollapsed }: NavigationProps) {
                 )
               })}
             </div>
-          </div>
+          </nav>
         )}
       </div>
     </>

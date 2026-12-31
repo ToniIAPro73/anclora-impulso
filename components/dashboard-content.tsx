@@ -301,8 +301,7 @@ export function DashboardContent() {
       description: t.dashboard.startWorkoutDesc,
       cta: t.dashboard.startNow,
       icon: Play,
-      className: "from-orange-500 to-red-500",
-      textClassName: "text-orange-100",
+      iconWrapClassName: "bg-orange-500/12 text-orange-700 dark:bg-orange-500/20 dark:text-orange-300",
     },
     {
       href: "/exercises",
@@ -310,8 +309,7 @@ export function DashboardContent() {
       description: t.dashboard.exerciseLibraryDesc,
       cta: t.dashboard.viewExercises,
       icon: Dumbbell,
-      className: "from-blue-500 to-cyan-500",
-      textClassName: "text-blue-100",
+      iconWrapClassName: "bg-blue-500/12 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300",
     },
     {
       href: "/progress",
@@ -319,8 +317,7 @@ export function DashboardContent() {
       description: t.dashboard.viewProgressDesc,
       cta: t.dashboard.viewProgress,
       icon: TrendingUp,
-      className: "from-purple-500 to-pink-500",
-      textClassName: "text-purple-100",
+      iconWrapClassName: "bg-purple-500/12 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300",
     },
     {
       href: "/nutrition",
@@ -328,8 +325,7 @@ export function DashboardContent() {
       description: latestMealPlan ? t.dashboard.nutritionHubPlanDesc : t.dashboard.nutritionHubEmptyDesc,
       cta: latestMealPlan ? t.dashboard.viewNutrition : t.dashboard.startNutrition,
       icon: Apple,
-      className: "from-emerald-500 to-teal-500",
-      textClassName: "text-emerald-100",
+      iconWrapClassName: "bg-emerald-500/12 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300",
     },
   ]
 
@@ -361,7 +357,7 @@ export function DashboardContent() {
             </div>
 
             <div>
-              <h3 className="text-2xl font-semibold tracking-tight">
+              <h2 className="text-2xl font-semibold tracking-tight">
                 {needsOnboarding
                   ? language === "es"
                     ? "Completa tu base para activar la personalización real"
@@ -369,14 +365,14 @@ export function DashboardContent() {
                   : language === "es"
                     ? "Tu siguiente mejor acción ya está preparada"
                     : "Your next best action is ready"}
-              </h3>
+              </h2>
               <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
                 {primaryAction.description}
               </p>
             </div>
 
             {primaryAction.href ? (
-              <Button asChild className="h-11 rounded-2xl bg-gradient-to-r from-orange-500 to-pink-500 px-5 text-sm font-semibold text-white hover:from-orange-600 hover:to-pink-600">
+              <Button asChild className="h-11 min-h-[44px] rounded-2xl bg-[#C2410C] px-5 text-sm font-semibold text-white hover:bg-[#9A3412] dark:bg-[#FF6A00] dark:text-[#1A1C2B] dark:hover:bg-[#ff7f24]">
                 <Link href={primaryAction.href}>
                   <PrimaryActionIcon className="mr-2 h-4 w-4" />
                   {primaryAction.label}
@@ -384,7 +380,7 @@ export function DashboardContent() {
                 </Link>
               </Button>
             ) : (
-              <Button onClick={primaryAction.onClick} className="h-11 rounded-2xl bg-gradient-to-r from-orange-500 to-pink-500 px-5 text-sm font-semibold text-white hover:from-orange-600 hover:to-pink-600">
+              <Button onClick={primaryAction.onClick} className="h-11 min-h-[44px] rounded-2xl bg-[#C2410C] px-5 text-sm font-semibold text-white hover:bg-[#9A3412] dark:bg-[#FF6A00] dark:text-[#1A1C2B] dark:hover:bg-[#ff7f24]">
                 <PrimaryActionIcon className="mr-2 h-4 w-4" />
                 {primaryAction.label}
               </Button>
@@ -504,21 +500,23 @@ export function DashboardContent() {
         {quickActions.map((action) => {
           const Icon = action.icon
           return (
-            <Card key={action.href} className={`min-w-0 min-h-[102px] border-0 bg-gradient-to-r ${action.className} py-0 text-white hover:shadow-xl transition-shadow lg:min-h-[96px]`}>
-              <CardHeader className="gap-1 px-4 pb-1 pt-3 lg:px-3 lg:pb-0.5 lg:pt-2.5">
-                <CardTitle className="flex min-w-0 items-center gap-2 text-[0.88rem] leading-tight lg:text-[0.8rem]">
-                  <Icon className="h-4 w-4" />
+            <Card key={action.href} className="min-w-0 min-h-[112px] border border-slate-200/80 bg-white py-0 text-slate-900 shadow-sm transition-shadow hover:shadow-md dark:border-white/10 dark:bg-slate-900/75 dark:text-white">
+              <CardHeader className="gap-1.5 px-4 pb-2 pt-3 lg:px-3 lg:pb-1.5 lg:pt-2.5">
+                <CardTitle className="flex min-w-0 items-center gap-2.5 text-[0.9rem] leading-tight lg:text-[0.84rem]">
+                  <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-xl", action.iconWrapClassName)}>
+                    <Icon className="h-4 w-4" />
+                  </span>
                   <span className="truncate">{action.title}</span>
                 </CardTitle>
-                <CardDescription className={cn("line-clamp-2 text-[0.78rem] lg:text-[0.72rem]", action.textClassName)}>
+                <CardDescription className="line-clamp-2 text-[0.78rem] text-slate-600 dark:text-slate-300 lg:text-[0.74rem]">
                   {action.description}
                 </CardDescription>
               </CardHeader>
               <CardContent className="px-4 pt-0 pb-3 lg:px-3 lg:pb-2.5">
-                <Button asChild variant="secondary" className="h-8 w-full rounded-xl bg-white/20 px-3 text-sm text-white border-0 hover:bg-white/30 lg:h-7 lg:px-2 lg:text-[0.78rem]">
+                <Button asChild variant="outline" className="min-h-[44px] w-full rounded-xl border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-900 hover:bg-slate-100 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10 lg:px-2.5 lg:text-[0.8rem]">
                   <Link href={action.href}>
-                    <Icon className="mr-2 h-4 w-4 lg:h-3.5 lg:w-3.5" />
                     {action.cta}
+                    <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
               </CardContent>
@@ -539,7 +537,7 @@ export function DashboardContent() {
                 </CardTitle>
                 <CardDescription>{localizedRecommendedPlan.summary}</CardDescription>
               </div>
-              <Button asChild className="rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-600 hover:to-rose-600">
+              <Button asChild className="min-h-[44px] rounded-2xl bg-[#C2410C] text-white hover:bg-[#9A3412] dark:bg-[#FF6A00] dark:text-[#1A1C2B] dark:hover:bg-[#ff7f24]">
                 <Link href="/workouts/generate">{t.dashboard.startNow}</Link>
               </Button>
             </div>
@@ -583,6 +581,7 @@ export function DashboardContent() {
                   <button
                     key={field}
                     type="button"
+                    aria-pressed={isActive}
                     onClick={() =>
                       setReminderDraft((current) => ({
                         ...current,
@@ -590,14 +589,14 @@ export function DashboardContent() {
                       }))
                     }
                     className={cn(
-                      "ui-motion-frame flex items-center justify-between rounded-2xl border px-4 py-3 text-left transition-colors",
+                      "ui-motion-frame flex min-h-[44px] items-center justify-between rounded-2xl border px-4 py-3 text-left transition-colors",
                       isActive
-                        ? "border-orange-300/70 bg-orange-50 text-orange-900 dark:border-orange-500/30 dark:bg-orange-950/20 dark:text-orange-100"
-                        : "border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-300"
+                        ? "border-orange-300/70 bg-orange-50 text-orange-950 dark:border-orange-500/30 dark:bg-orange-950/20 dark:text-orange-100"
+                        : "border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-300"
                     )}
                   >
                     <span className="text-sm font-medium">{label}</span>
-                    <Badge className={cn("rounded-lg", isActive ? "bg-orange-500 text-white" : "bg-slate-600 text-white dark:bg-slate-700")}>
+                    <Badge className={cn("rounded-lg", isActive ? "bg-[#C2410C] text-white dark:bg-[#FF6A00] dark:text-[#1A1C2B]" : "bg-slate-700 text-white dark:bg-slate-700")}>
                       {isActive ? t.dashboard.remindersActive : t.dashboard.remindersPaused}
                     </Badge>
                   </button>
@@ -607,11 +606,13 @@ export function DashboardContent() {
 
             <div className="grid gap-3 sm:grid-cols-[minmax(0,180px)_auto] sm:items-end">
               <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-700 dark:text-slate-200">
+                <label htmlFor="reminder-time" className="text-sm font-medium text-slate-700 dark:text-slate-200">
                   {t.dashboard.reminderTimeLabel}
                 </label>
                 <Input
+                  id="reminder-time"
                   type="time"
+                  className="min-h-[44px]"
                   value={reminderDraft.reminderTime}
                   onChange={(event) =>
                     setReminderDraft((current) => ({
@@ -625,7 +626,7 @@ export function DashboardContent() {
                 <Button
                   type="button"
                   variant={reminderDraft.remindersEnabled ? "outline" : "default"}
-                  className="rounded-2xl"
+                  className="min-h-[44px] rounded-2xl"
                   onClick={() =>
                     setReminderDraft((current) => ({
                       ...current,
@@ -637,7 +638,7 @@ export function DashboardContent() {
                 </Button>
                 <Button
                   type="button"
-                  className="rounded-2xl bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600"
+                  className="min-h-[44px] rounded-2xl bg-[#C2410C] text-white hover:bg-[#9A3412] dark:bg-[#FF6A00] dark:text-[#1A1C2B] dark:hover:bg-[#ff7f24]"
                   onClick={saveReminderPreferences}
                   disabled={isSavingReminders}
                 >
@@ -669,10 +670,10 @@ export function DashboardContent() {
                             <Badge className={cn(
                               "rounded-full px-2.5 py-0.5 text-[11px]",
                               nudge.priority === "high"
-                                ? "bg-red-500 text-white"
+                                ? "bg-[#B42318] text-white"
                                 : nudge.priority === "medium"
-                                  ? "bg-orange-500 text-white"
-                                  : "bg-slate-600 text-white"
+                                  ? "bg-[#C2410C] text-white"
+                                  : "bg-slate-700 text-white"
                             )}>
                               {priorityLabel(nudge.priority)}
                             </Badge>
@@ -683,10 +684,10 @@ export function DashboardContent() {
                           </p>
                         </div>
                         <div className="flex shrink-0 flex-col gap-2 sm:w-[180px]">
-                          <Button asChild className="rounded-2xl bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600" onClick={() => void handleNudgeClick(nudge)}>
+                          <Button asChild className="min-h-[44px] rounded-2xl bg-[#C2410C] text-white hover:bg-[#9A3412] dark:bg-[#FF6A00] dark:text-[#1A1C2B] dark:hover:bg-[#ff7f24]" onClick={() => void handleNudgeClick(nudge)}>
                             <Link href={nudge.href}>{copy.ctaLabel}</Link>
                           </Button>
-                          <Button type="button" variant="outline" className="rounded-2xl" onClick={() => void dismissNudge(nudge)}>
+                          <Button type="button" variant="outline" className="min-h-[44px] rounded-2xl" onClick={() => void dismissNudge(nudge)}>
                             {t.dashboard.dismissNudge}
                           </Button>
                         </div>
@@ -744,7 +745,7 @@ export function DashboardContent() {
                 </div>
               ) : null}
               {latestRecommendation.nextBestAction ? (
-                <Button asChild className="w-full rounded-2xl bg-gradient-to-r from-orange-500 to-pink-500 text-white hover:from-orange-600 hover:to-pink-600">
+                <Button asChild className="min-h-[44px] w-full rounded-2xl bg-[#C2410C] text-white hover:bg-[#9A3412] dark:bg-[#FF6A00] dark:text-[#1A1C2B] dark:hover:bg-[#ff7f24]">
                   <Link href={latestRecommendation.nextBestAction.href}>
                     {latestRecommendation.nextBestAction.label}
                     <ArrowRight className="ml-2 h-4 w-4" />
@@ -768,7 +769,7 @@ export function DashboardContent() {
                 </CardTitle>
                 <CardDescription>{t.dashboard.bestMarks}</CardDescription>
               </div>
-              <Button asChild variant="outline">
+              <Button asChild variant="outline" className="min-h-[44px]">
                 <Link href="/progress">{t.dashboard.viewAll}</Link>
               </Button>
             </div>
@@ -791,7 +792,7 @@ export function DashboardContent() {
                       </p>
                     </div>
                   </div>
-                  <Badge className="text-lg px-4 py-2 bg-gradient-to-r from-orange-500 to-pink-500 text-white">
+                  <Badge className="bg-[#C2410C] px-4 py-2 text-lg text-white dark:bg-[#FF6A00] dark:text-[#1A1C2B]">
                     {record.max_weight > 0
                       ? `${record.max_weight} kg`
                       : language === "es"
@@ -852,9 +853,9 @@ export function DashboardContent() {
                   <h4 className="text-[0.92rem] font-semibold text-gray-900 dark:text-white lg:text-[0.82rem]">{t.dashboard.generateFirstWorkout}</h4>
                   <p className="line-clamp-2 text-xs text-gray-600 dark:text-gray-400 lg:text-[0.72rem]">{t.dashboard.stepTwoDesc}</p>
                 </div>
-                <Button asChild className="mt-3 h-8 w-full rounded-2xl bg-gradient-to-r from-orange-500 to-pink-500 px-4 text-sm hover:from-orange-600 hover:to-pink-600 lg:mt-2 lg:h-7 lg:px-3 lg:text-[0.78rem]">
+                <Button asChild className="mt-3 min-h-[44px] w-full rounded-2xl bg-[#C2410C] px-4 text-sm text-white hover:bg-[#9A3412] dark:bg-[#FF6A00] dark:text-[#1A1C2B] dark:hover:bg-[#ff7f24] lg:mt-2 lg:px-3 lg:text-[0.8rem]">
                   <Link href="/workouts/generate" className="whitespace-nowrap">
-                    <Plus className="mr-2 h-4 w-4 lg:h-3.5 lg:w-3.5" />
+                    <Plus className="mr-2 h-4 w-4" />
                     {t.dashboard.startNow}
                   </Link>
                 </Button>
@@ -864,9 +865,9 @@ export function DashboardContent() {
                   <h4 className="text-[0.92rem] font-semibold text-gray-900 dark:text-white lg:text-[0.82rem]">{t.dashboard.generateFirstMealPlan}</h4>
                   <p className="line-clamp-2 text-xs text-gray-600 dark:text-gray-400 lg:text-[0.72rem]">{t.dashboard.stepFourDesc}</p>
                 </div>
-                <Button asChild variant="outline" className="mt-3 h-8 w-full rounded-2xl border-emerald-300/70 bg-white/60 px-4 text-sm text-emerald-700 hover:bg-emerald-50 dark:border-emerald-500/30 dark:bg-slate-900/20 dark:text-emerald-300 dark:hover:bg-emerald-950/30 lg:mt-2 lg:h-7 lg:px-3 lg:text-[0.78rem]">
+                <Button asChild variant="outline" className="mt-3 min-h-[44px] w-full rounded-2xl border-emerald-700/40 bg-white/80 px-4 text-sm text-emerald-800 hover:bg-emerald-50 dark:border-emerald-500/30 dark:bg-slate-900/20 dark:text-emerald-300 dark:hover:bg-emerald-950/30 lg:mt-2 lg:px-3 lg:text-[0.8rem]">
                   <Link href="/nutrition" className="whitespace-nowrap">
-                    <Apple className="mr-2 h-4 w-4 lg:h-3.5 lg:w-3.5" />
+                    <Apple className="mr-2 h-4 w-4" />
                     {t.dashboard.viewNutrition}
                   </Link>
                 </Button>

@@ -22,9 +22,9 @@ export function DashboardHeader() {
   return (
     <header className="sticky top-0 z-30 flex min-h-18 flex-col justify-center gap-3 border-b border-orange-200/70 bg-white/78 px-4 py-3 backdrop-blur-xl dark:border-orange-400/10 dark:bg-slate-950/82 md:flex-row md:items-center md:justify-between md:px-6">
       <div className="min-w-0 flex-1">
-        <h2 className="truncate text-[clamp(1rem,1.8vw,1.85rem)] font-semibold leading-tight text-slate-900 dark:text-white">
+        <h1 className="truncate text-[clamp(1rem,1.8vw,1.85rem)] font-semibold leading-tight text-slate-900 dark:text-white">
           {welcomeMessage}
-        </h2>
+        </h1>
         <p className="truncate text-[clamp(0.72rem,0.95vw,0.92rem)] text-slate-600 dark:text-slate-400">
           {t.dashboard.readyMessage}
         </p>
@@ -35,7 +35,7 @@ export function DashboardHeader() {
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" className="h-10 rounded-2xl bg-white/80 px-3 dark:bg-slate-950/70">
+            <Button variant="outline" className="h-11 min-h-[44px] rounded-2xl bg-white/80 px-3 dark:bg-slate-950/70">
               <Globe className="h-4 w-4" />
               <span className="text-[11px] font-semibold uppercase tracking-[0.16em]">{language === "es" ? "ES" : "EN"}</span>
             </Button>

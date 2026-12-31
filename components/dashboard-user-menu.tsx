@@ -57,7 +57,7 @@ export function DashboardUserMenu() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64 rounded-2xl border-orange-200/80 bg-white/95 p-2 backdrop-blur-xl dark:border-orange-400/10 dark:bg-slate-950/95">
         <DropdownMenuLabel className="px-3 py-3">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-orange-600/80 dark:text-orange-300/80">Anclora Impulso</p>
+          <p className="text-[11px] uppercase tracking-[0.22em] text-orange-700 dark:text-orange-300">Anclora Impulso</p>
           <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">{displayName}</p>
           <p className="truncate text-xs text-slate-500 dark:text-slate-400">{user?.email}</p>
         </DropdownMenuLabel>

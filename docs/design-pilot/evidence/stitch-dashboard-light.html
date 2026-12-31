@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Anclora Impulso — Panel de control</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#ffb694",
+            "copper": "#C07860",
+            "on-tertiary-fixed-variant": "#00513a",
+            "on-primary-container": "#571f00",
+            "tertiary": "#7bd8b1",
+            "on-surface": "#e1e1f6",
+            "primary-fixed": "#ffdbcc",
+            "surface-container-high": "#272939",
+            "secondary-container": "#703723",
+            "on-secondary": "#53210f",
+            "on-primary-fixed-variant": "#7b2f00",
+            "surface-container-highest": "#323444",
+            "secondary-fixed-dim": "#ffb59d",
+            "outline": "#a98a7d",
+            "error": "#ffb4ab",
+            "surface-variant": "#323444",
+            "on-error-container": "#ffdad6",
+            "on-surface-variant": "#e2bfb0",
+            "momentum-orange": "#FF6A00",
+            "tertiary-fixed-dim": "#7bd8b1",
+            "inverse-on-surface": "#2d2f3f",
+            "primary-container": "#ff6a00",
+            "on-secondary-fixed-variant": "#703723",
+            "outline-variant": "#5a4136",
+            "slate-navy": "#1A1C2B",
+            "surface-container": "#1d1f2e",
+            "inverse-primary": "#a14000",
+            "secondary-fixed": "#ffdbd0",
+            "surface-container-lowest": "#0b0d1b",
+            "background": "#101221",
+            "on-tertiary-fixed": "#002115",
+            "on-secondary-container": "#f1a287",
+            "error-container": "#93000a",
+            "primary": "#ffb694",
+            "destructive-red": "#B42318",
+            "tertiary-fixed": "#97f5cc",
+            "surface": "#101221",
+            "inverse-surface": "#e1e1f6",
+            "on-primary": "#571f00",
+            "surface-bright": "#363848",
+            "on-secondary-fixed": "#380d01",
+            "emerald-success": "#047857",
+            "on-background": "#e1e1f6",
+            "secondary": "#ffb59d",
+            "surface-container-low": "#191b29",
+            "tertiary-container": "#4ba984",
+            "on-primary-fixed": "#351000",
+            "on-tertiary-container": "#003827",
+            "surface-dim": "#101221",
+            "on-error": "#690005",
+            "on-tertiary": "#003827",
+            "surface-tint": "#ffb694"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "gutter": "1.5rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "label-lg": ["JetBrains Mono"],
+            "headline-md": ["DM Sans"],
+            "headline-sm": ["DM Sans"],
+            "headline-lg": ["DM Sans"],
+            "label-sm": ["DM Sans"],
+            "body-md": ["DM Sans"],
+            "body-lg": ["DM Sans"]
+          },
+          "fontSize": {
+            "label-lg": ["0.875rem", { "lineHeight": "1.5", "fontWeight": "500" }],
+            "headline-md": ["1.5rem", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-sm": ["1.05rem", { "lineHeight": "1.3", "fontWeight": "600" }],
+            "headline-lg": ["1.85rem", { "lineHeight": "1.15", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["0.6875rem", { "lineHeight": "1.2", "letterSpacing": "0.18em", "fontWeight": "600" }],
+            "body-md": ["0.875rem", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "body-lg": ["1rem", { "lineHeight": "1.6", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: #F8FAFC;
+      background-image: radial-gradient(circle at 18% 0%, #FFFBF7 0%, #F8FAFC 55%);
+      color: #1A1C2B;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased text-slate-navy selection:bg-momentum-orange/20">
+<div class="flex min-h-screen">
+<!-- Sidebar izquierda fija (256px) -->
+<aside class="hidden lg:flex fixed left-0 top-0 h-screen w-64 flex-col justify-between bg-white border-r border-slate-200 px-4 py-5 z-40" id="sidebar">
+<div>
+<!-- Botón de colapsar (44x44px) + Logotipo -->
+<div class="flex items-center justify-between mb-6">
+<a class="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-momentum-orange rounded-xl p-1" href="#">
+<div class="w-10 h-10 rounded-full bg-momentum-orange flex items-center justify-center shrink-0">
+<i class="w-5 h-5 text-slate-navy" data-lucide="zap" stroke-width="2"></i>
+</div>
+<div class="leading-tight">
+<span class="block font-headline-sm text-headline-sm font-bold text-slate-navy">Anclora Impulso</span>
+<span class="block font-label-sm text-label-sm text-slate-600">MOMENTUM FITNESS</span>
+</div>
+</a>
+<button aria-label="Colapsar barra lateral" class="w-11 h-11 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-navy transition-all duration-200 hover:-translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-momentum-orange" type="button">
+<i class="w-5 h-5" data-lucide="panel-left-close" stroke-width="1.75"></i>
+</button>
+</div>
+<!-- 7 enlaces de navegación -->
+<nav aria-label="Navegación principal" class="space-y-1.5">
+<a aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3 rounded-xl bg-orange-50 text-[#C2410C] font-semibold border-l-4 border-[#C2410C] transition-all duration-200" href="#">
+<i class="w-5 h-5 shrink-0" data-lucide="home" stroke-width="2"></i>
+<span class="font-body-md text-body-md">Inicio</span>
+</a>
+<a class="flex items-center gap-3 min-h-[44px] px-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-navy transition-all duration-200 hover:-translate-y-px" href="#">
+<i class="w-5 h-5 shrink-0" data-lucide="utensils" stroke-width="1.75"></i>
+<span class="font-body-md text-body-md">Nutrición</span>
+</a>
+<a class="flex items-center gap-3 min-h-[44px] px-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-navy transition-all duration-200 hover:-translate-y-px" href="#">
+<i class="w-5 h-5 shrink-0" data-lucide="zap" stroke-width="1.75"></i>
+<span class="font-body-md text-body-md">Generar entrenamiento</span>
+</a>
+<a class="flex items-center gap-3 min-h-[44px] px-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-navy transition-all duration-200 hover:-translate-y-px" href="#">
+<i class="w-5 h-5 shrink-0" data-lucide="dumbbell" stroke-width="1.75"></i>
+<span class="font-body-md text-body-md">Ejercicios</span>
+</a>
+<a class="flex items-center gap-3 min-h-[44px] px-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-navy transition-all duration-200 hover:-translate-y-px" href="#">
+<i class="w-5 h-5 shrink-0" data-lucide="trending-up" stroke-width="1.75"></i>
+<span class="font-body-md text-body-md">Progreso</span>
+</a>
+<a class="flex items-center gap-3 min-h-[44px] px-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-navy transition-all duration-200 hover:-translate-y-px" href="#">
+<i class="w-5 h-5 shrink-0" data-lucide="trophy" stroke-width="1.75"></i>
+<span class="font-body-md text-body-md">Logros</span>
+</a>
+<a class="flex items-center gap-3 min-h-[44px] px-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-navy transition-all duration-200 hover:-translate-y-px" href="#">
+<i class="w-5 h-5 shrink-0" data-lucide="heart-pulse" stroke-width="1.75"></i>
+<span class="font-body-md text-body-md">Planes de salud</span>
+</a>
+</nav>
+</div>
+<!-- Pie de sidebar -->
+<div class="pt-4 border-t border-slate-200">
+<div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+<p class="font-label-sm text-label-sm text-slate-500 uppercase">Estado del sistema</p>
+<p class="mt-1 font-body-md text-body-md font-medium text-slate-navy flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-success inline-block"></span>
+            IA Coach sincronizado
+          </p>
+</div>
+</div>
+</aside>
+<!-- Contenedor principal -->
+<div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+<!-- Header superior sticky (mín. 72px) -->
+<header class="sticky top-0 z-30 min-h-[72px] bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<button aria-label="Abrir menú" class="lg:hidden w-11 h-11 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50" type="button">
+<i class="w-5 h-5" data-lucide="menu" stroke-width="1.75"></i>
+</button>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-slate-navy">Bienvenido, Carlos</h1>
+<p class="font-body-md text-body-md text-slate-600">¿Listo para entrenar hoy?</p>
+</div>
+</div>
+<div class="flex items-center gap-2 sm:gap-3">
+<!-- Botón de cambio de tema -->
+<button aria-label="Cambiar tema claro u oscuro" class="w-11 h-11 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 transition-all duration-200 hover:-translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-momentum-orange" type="button">
+<i class="w-5 h-5" data-lucide="sun" stroke-width="1.75"></i>
+</button>
+<!-- Selector de idioma ES / EN -->
+<button aria-label="Cambiar idioma" class="h-11 min-h-[44px] px-3.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 font-label-lg text-label-lg font-medium flex items-center gap-1.5 transition-all duration-200 hover:-translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-momentum-orange" type="button">
+<i class="w-4 h-4 text-slate-500" data-lucide="globe" stroke-width="1.75"></i>
+<span>ES / EN</span>
+</button>
+<!-- Menú de usuario con avatar -->
+<button aria-label="Menú de usuario" class="h-11 min-h-[44px] pl-1.5 pr-3 rounded-xl border border-slate-200 hover:bg-slate-50 flex items-center gap-2.5 transition-all duration-200 hover:-translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-momentum-orange" type="button">
+<div class="w-8 h-8 rounded-full bg-slate-navy text-white flex items-center justify-center font-headline-sm text-sm font-bold">
+              CM
+            </div>
+<span class="hidden sm:inline font-body-md text-body-md font-medium text-slate-navy">Carlos M.</span>
+<i class="w-4 h-4 text-slate-500" data-lucide="chevron-down" stroke-width="1.75"></i>
+</button>
+</div>
+</header>
+<!-- Contenido principal -->
+<main class="flex-1 px-4 sm:px-6 py-6 max-w-[1440px] w-full mx-auto space-y-6">
+<!-- 3. Hero "Centro de acción" -->
+<section aria-labelledby="hero-title" class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-[1.35fr_0.9fr] gap-6 lg:gap-8 items-center">
+<!-- Columna izquierda -->
+<div class="space-y-4">
+<div class="flex flex-wrap items-center gap-2.5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-[#C2410C] font-label-sm text-label-sm">
+<i class="w-3.5 h-3.5" data-lucide="sparkles" stroke-width="2"></i>
+                CENTRO DE ACCIÓN
+              </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-label-lg text-label-lg">
+<i class="w-3.5 h-3.5 text-slate-600" data-lucide="calendar-check" stroke-width="1.75"></i>
+                3/4 sesiones esta semana
+              </span>
+</div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-slate-navy" id="hero-title">
+              Tu siguiente mejor acción ya está preparada
+            </h2>
+<p class="font-body-lg text-body-lg text-slate-600 max-w-2xl">
+              Sesión de fuerza e hipertrofia de tren superior calibrada según tu recuperación de ayer y tu objetivo semanal. Todo listo para mantener el impulso.
+            </p>
+<div class="pt-2">
+<button class="min-h-[44px] px-6 py-3 rounded-xl bg-momentum-orange hover:bg-[#e55f00] text-slate-navy font-headline-sm text-headline-sm font-bold inline-flex items-center gap-2.5 transition-all duration-200 hover:-translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-navy" type="button">
+<span>Iniciar entrenamiento</span>
+<i class="w-5 h-5" data-lucide="arrow-right" stroke-width="2"></i>
+</button>
+</div>
+</div>
+<!-- Columna derecha: 3 mini-tarjetas limpias -->
+<div class="space-y-3">
+<!-- Perfil -->
+<div class="p-4 rounded-2xl bg-white border border-slate-200">
+<div class="flex items-center justify-between mb-2">
+<span class="font-body-md text-body-md font-semibold text-slate-navy">Perfil</span>
+<span class="font-mono-num text-sm font-semibold text-slate-navy">85%</span>
+</div>
+<div aria-label="Progreso del perfil" aria-valuemax="100" aria-valuemin="0" aria-valuenow="85" class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden" role="progressbar">
+<div class="h-full bg-[#C2410C] rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<!-- Adherencia semanal -->
+<div class="p-4 rounded-2xl bg-white border border-slate-200">
+<div class="flex items-center justify-between mb-1">
+<span class="font-body-md text-body-md font-semibold text-slate-navy">Adherencia semanal</span>
+<span class="font-mono-num text-sm font-semibold text-slate-navy">75%</span>
+</div>
+<p class="font-body-md text-body-md text-slate-600 mb-2">3 de 4 sesiones</p>
+<div aria-label="Adherencia semanal" aria-valuemax="100" aria-valuemin="0" aria-valuenow="75" class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden" role="progressbar">
+<div class="h-full bg-emerald-success rounded-full" style="width: 75%"></div>
+</div>
+</div>
+<!-- Registro nutricional -->
+<div class="p-4 rounded-2xl bg-white border border-slate-200">
+<div class="flex items-center justify-between mb-1">
+<span class="font-body-md text-body-md font-semibold text-slate-navy">Registro nutricional</span>
+<span class="font-mono-num text-sm font-semibold text-slate-navy">71%</span>
+</div>
+<p class="font-body-md text-body-md text-slate-600 mb-2">5 de 7 días</p>
+<div aria-label="Registro nutricional" aria-valuemax="100" aria-valuemin="0" aria-valuenow="71" class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden" role="progressbar">
+<div class="h-full bg-slate-700 rounded-full" style="width: 71%"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Tira de 5 KPI cards -->
+<section aria-label="Indicadores clave de rendimiento" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+<div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between text-slate-600 mb-3">
+<span class="font-body-md text-body-md font-medium">Entrenamientos totales</span>
+<i class="w-4 h-4 text-slate-500" data-lucide="dumbbell" stroke-width="1.75"></i>
+</div>
+<div class="font-mono-num text-2xl font-bold text-slate-navy">24</div>
+<p class="mt-1 font-body-md text-body-md text-slate-600">3 esta semana</p>
+</div>
+<div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between text-slate-600 mb-3">
+<span class="font-body-md text-body-md font-medium">Tiempo medio</span>
+<i class="w-4 h-4 text-slate-500" data-lucide="clock" stroke-width="1.75"></i>
+</div>
+<div class="font-mono-num text-2xl font-bold text-slate-navy">48 min</div>
+<p class="mt-1 font-body-md text-body-md text-slate-600">por sesión</p>
+</div>
+<div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between text-slate-600 mb-3">
+<span class="font-body-md text-body-md font-medium">Récords personales</span>
+<i class="w-4 h-4 text-slate-500" data-lucide="trophy" stroke-width="1.75"></i>
+</div>
+<div class="font-mono-num text-2xl font-bold text-slate-navy">6</div>
+<p class="mt-1 font-body-md text-body-md text-slate-600">logros</p>
+</div>
+<div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between text-slate-600 mb-3">
+<span class="font-body-md text-body-md font-medium">Este mes</span>
+<i class="w-4 h-4 text-slate-500" data-lucide="calendar" stroke-width="1.75"></i>
+</div>
+<div class="font-mono-num text-2xl font-bold text-slate-navy">11</div>
+<p class="mt-1 font-body-md text-body-md text-slate-600">entrenamientos</p>
+</div>
+<div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between text-slate-600 mb-3">
+<span class="font-body-md text-body-md font-medium">Nutrición hoy</span>
+<i class="w-4 h-4 text-slate-500" data-lucide="flame" stroke-width="1.75"></i>
+</div>
+<div class="font-mono-num text-2xl font-bold text-slate-navy">1.840 kcal</div>
+<p class="mt-1 font-body-md text-body-md text-slate-600">132g proteína</p>
+</div>
+</section>
+<!-- 5. Sección "Acciones rápidas" -->
+<section aria-labelledby="quick-actions-title" class="space-y-4">
+<h2 class="font-headline-md text-headline-md font-bold text-slate-navy" id="quick-actions-title">Acciones rápidas</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Tarjeta 1 -->
+<div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-4">
+<div>
+<div class="w-11 h-11 rounded-xl bg-[#FFF7ED] border border-orange-200 flex items-center justify-center text-[#C2410C] mb-4">
+<i class="w-5 h-5" data-lucide="play" stroke-width="2"></i>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-slate-navy">Iniciar entrenamiento</h3>
+<p class="mt-1 font-body-md text-body-md text-slate-600">Comienza tu rutina planificada para hoy con cronómetro integrado.</p>
+</div>
+<button class="w-full min-h-[44px] px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-navy font-body-md text-body-md font-semibold transition-all duration-200 hover:-translate-y-px" type="button">
+                Abrir sesión
+              </button>
+</div>
+<!-- Tarjeta 2 -->
+<div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-4">
+<div>
+<div class="w-11 h-11 rounded-xl bg-[#ECFDF5] border border-emerald-200 flex items-center justify-center text-[#047857] mb-4">
+<i class="w-5 h-5" data-lucide="book-open" stroke-width="2"></i>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-slate-navy">Biblioteca de ejercicios</h3>
+<p class="mt-1 font-body-md text-body-md text-slate-600">Consulta técnica, músculos implicados y variantes seguras.</p>
+</div>
+<button class="w-full min-h-[44px] px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-navy font-body-md text-body-md font-semibold transition-all duration-200 hover:-translate-y-px" type="button">
+                Explorar
+              </button>
+</div>
+<!-- Tarjeta 3 -->
+<div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-4">
+<div>
+<div class="w-11 h-11 rounded-xl bg-[#FFF7ED] border border-orange-200 flex items-center justify-center text-[#C2410C] mb-4">
+<i class="w-5 h-5" data-lucide="bar-chart-3" stroke-width="2"></i>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-slate-navy">Ver progreso</h3>
+<p class="mt-1 font-body-md text-body-md text-slate-600">Analiza volumen semanal, carga progresiva y consistencia.</p>
+</div>
+<button class="w-full min-h-[44px] px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-navy font-body-md text-body-md font-semibold transition-all duration-200 hover:-translate-y-px" type="button">
+                Ver métricas
+              </button>
+</div>
+<!-- Tarjeta 4 -->
+<div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-4">
+<div>
+<div class="w-11 h-11 rounded-xl bg-[#ECFDF5] border border-emerald-200 flex items-center justify-center text-[#047857] mb-4">
+<i class="w-5 h-5" data-lucide="apple" stroke-width="2"></i>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-slate-navy">Nutrición</h3>
+<p class="mt-1 font-body-md text-body-md text-slate-600">Registra comidas, macros diarios y objetivos de hidratación.</p>
+</div>
+<button class="w-full min-h-[44px] px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-navy font-body-md text-body-md font-semibold transition-all duration-200 hover:-translate-y-px" type="button">
+                Registrar hoy
+              </button>
+</div>
+</div>
+</section>
+<!-- 6. Split inferior (2 columnas, ~1.2fr / 0.95fr) -->
+<section class="grid grid-cols-1 lg:grid-cols-[1.2fr_0.95fr] gap-6">
+<!-- Izquierda: Panel "Recordatorios y avisos" -->
+<div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md font-bold text-slate-navy">Recordatorios y avisos</h2>
+<i class="w-5 h-5 text-slate-500" data-lucide="bell" stroke-width="1.75"></i>
+</div>
+<!-- 4 toggles accesibles -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<button aria-pressed="true" class="min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between text-left hover:bg-slate-100 transition-colors" onclick="toggleReminder(this)" type="button">
+<span class="font-body-md text-body-md font-medium text-slate-navy">Entrenamiento</span>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-[#047857] border border-emerald-200">Activo</span>
+</button>
+<button aria-pressed="true" class="min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between text-left hover:bg-slate-100 transition-colors" onclick="toggleReminder(this)" type="button">
+<span class="font-body-md text-body-md font-medium text-slate-navy">Nutrición</span>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-[#047857] border border-emerald-200">Activo</span>
+</button>
+<button aria-pressed="false" class="min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-200 bg-white flex items-center justify-between text-left hover:bg-slate-50 transition-colors" onclick="toggleReminder(this)" type="button">
+<span class="font-body-md text-body-md font-medium text-slate-navy">Revisión semanal</span>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">Pausado</span>
+</button>
+<button aria-pressed="true" class="min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between text-left hover:bg-slate-100 transition-colors" onclick="toggleReminder(this)" type="button">
+<span class="font-body-md text-body-md font-medium text-slate-navy">Reactivación</span>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-[#047857] border border-emerald-200">Activo</span>
+</button>
+</div>
+<!-- Input de hora con etiqueta explícita -->
+<form class="flex flex-col sm:flex-row sm:items-end gap-3 pt-2 border-t border-slate-200" onsubmit="event.preventDefault();">
+<div class="flex-1">
+<label class="block font-body-md text-body-md font-medium text-slate-navy mb-1.5" for="preferred-time">Hora preferida</label>
+<input class="w-full min-h-[44px] rounded-xl border border-slate-400 bg-white px-3.5 text-slate-navy font-mono-num focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/20" id="preferred-time" type="time" value="20:00"/>
+</div>
+<button class="min-h-[44px] px-5 rounded-xl bg-slate-navy hover:bg-slate-800 text-white font-body-md text-body-md font-semibold transition-all duration-200 hover:-translate-y-px" type="submit">
+                Guardar
+              </button>
+</form>
+<!-- 1 aviso accionable -->
+<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+<div class="flex items-start justify-between gap-3">
+<div class="space-y-1">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/40">
+                    Media
+                  </span>
+<p class="font-body-md text-body-md font-medium text-slate-navy">
+                    Te falta 1 sesión para completar tu objetivo semanal de 4 entrenamientos.
+                  </p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-2.5">
+<button class="min-h-[44px] px-4 rounded-xl bg-[#C2410C] hover:bg-[#9a3412] text-white font-body-md text-body-md font-semibold transition-all duration-200" type="button">
+                  Ir al entrenamiento
+                </button>
+<button class="min-h-[44px] px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-body-md text-body-md font-medium transition-all duration-200" type="button">
+                  Descartar
+                </button>
+</div>
+</div>
+</div>
+<!-- Derecha: Tarjeta "Última recomendación de IA" -->
+<div class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between space-y-5">
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md font-bold text-slate-navy">Última recomendación de IA</h2>
+<i class="w-5 h-5 text-[#C2410C]" data-lucide="cpu" stroke-width="1.75"></i>
+</div>
+<p class="font-body-md text-body-md text-slate-600">
+                Mantén la carga actual en press de banca y añade 1 serie extra de remo con mancuerna para equilibrar el volumen de tracción.
+              </p>
+<!-- 2 motivos en cajas neutras -->
+<div class="space-y-2.5">
+<div class="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200">
+<p class="font-body-md text-body-md text-slate-700">Tu velocidad de ejecución en la última sesión indicó margen de reserva (RIR 2).</p>
+</div>
+<div class="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200">
+<p class="font-body-md text-body-md text-slate-700">El ratio empuje/tracción semanal está ligeramente descompensado hacia empuje.</p>
+</div>
+</div>
+<!-- 3 señales compactas -->
+<div class="grid grid-cols-3 gap-2.5">
+<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+<span class="block text-xs text-slate-500">Fatiga</span>
+<span class="font-body-md text-body-md font-semibold text-slate-navy">Baja</span>
+</div>
+<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+<span class="block text-xs text-slate-500">Volumen</span>
+<span class="font-body-md text-body-md font-semibold text-slate-navy">Óptimo</span>
+</div>
+<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+<span class="block text-xs text-slate-500">Sueño</span>
+<span class="font-mono-num text-sm font-semibold text-slate-navy">7.5h</span>
+</div>
+</div>
+<!-- Caja de ajuste sugerido -->
+<div class="p-3.5 rounded-xl bg-orange-50 border border-orange-200">
+<span class="block font-label-sm text-label-sm text-[#C2410C] mb-1">AJUSTE SUGERIDO</span>
+<p class="font-body-md text-body-md font-medium text-slate-navy">+1 serie de Remo con mancuerna (10-12 reps)</p>
+</div>
+</div>
+<button class="w-full min-h-[44px] px-4 rounded-xl bg-slate-navy hover:bg-slate-800 text-white font-body-md text-body-md font-semibold transition-all duration-200 hover:-translate-y-px" type="button">
+              Aplicar ajuste a la sesión
+            </button>
+</div>
+</section>
+<!-- 7. Lista compacta inferior "Récords personales recientes" -->
+<section aria-labelledby="records-title" class="bg-white border border-slate-200 rounded-2xl p-6">
+<div class="flex items-center justify-between gap-4 mb-4">
+<h2 class="font-headline-md text-headline-md font-bold text-slate-navy" id="records-title">Récords personales recientes</h2>
+<button class="min-h-[44px] px-4 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-body-md text-body-md font-semibold transition-all duration-200" type="button">
+              Ver todos
+            </button>
+</div>
+<div class="divide-y divide-slate-200">
+<div class="py-3.5 flex items-center justify-between gap-4">
+<div>
+<p class="font-body-md text-body-md font-semibold text-slate-navy">Sentadilla con barra</p>
+<p class="font-body-md text-body-md text-slate-500">12 mar 2025</p>
+</div>
+<span class="font-mono-num px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-sm font-bold text-slate-navy">100 kg</span>
+</div>
+<div class="py-3.5 flex items-center justify-between gap-4">
+<div>
+<p class="font-body-md text-body-md font-semibold text-slate-navy">Press de banca</p>
+<p class="font-body-md text-body-md text-slate-500">09 mar 2025</p>
+</div>
+<span class="font-mono-num px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-sm font-bold text-slate-navy">77.5 kg</span>
+</div>
+<div class="py-3.5 flex items-center justify-between gap-4">
+<div>
+<p class="font-body-md text-body-md font-semibold text-slate-navy">Peso muerto rumano</p>
+<p class="font-body-md text-body-md text-slate-500">04 mar 2025</p>
+</div>
+<span class="font-mono-num px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-sm font-bold text-slate-navy">95 kg</span>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+<script>
+    lucide.createIcons();
+
+    function toggleReminder(btn) {
+      const isPressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!isPressed));
+      const badge = btn.querySelector('span:last-child');
+      if (isPressed) {
+        btn.classList.remove('bg-slate-50');
+        btn.classList.add('bg-white');
+        badge.textContent = 'Pausado';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200';
+      } else {
+        btn.classList.remove('bg-white');
+        btn.classList.add('bg-slate-50');
+        badge.textContent = 'Activo';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-[#047857] border border-emerald-200';
+      }
+    }
+  </script>
+</body></html>

@@ -28,7 +28,7 @@ export function ThemeCycleButton({ className }: { className?: string }) {
       aria-label={label}
       title={label}
       className={cn(
-        "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-orange-200/80 bg-white/70 text-orange-600 backdrop-blur focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 dark:border-white/10 dark:bg-slate-900/70 dark:text-orange-500",
+        "flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-orange-200/80 bg-white/70 text-orange-700 backdrop-blur focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 dark:border-white/10 dark:bg-slate-900/70 dark:text-orange-400",
         className,
       )}
     >

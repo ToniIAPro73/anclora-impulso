@@ -1,0 +1,50 @@
+Diseña la pantalla principal /dashboard de Anclora Impulso (Momentum Fitness, SaaS de fitness y bienestar con IA) en ESPAÑOL y en MODO CLARO (alta legibilidad diurna, fondo lienzo #F8FAFC con sutil calidez #FFFBF7, tarjetas blancas #FFFFFF con borde 1px slate #E2E8F0, texto principal #1A1C2B, texto secundario #475569). Tipografía DM Sans para UI y JetBrains Mono para cifras/tablas. Iconos Lucide únicamente (lucide-react, trazo 1.5-2px). Cero emojis. Todos los botones y controles táctiles de al menos 44px de altura (min-h-[44px]).
+
+ESTRUCTURA EXACTA:
+1. Sidebar izquierda fija (256px) en superficie blanca/neutra clara con borde derecho 1px #E2E8F0:
+   - Botón de colapsar (44x44px) en la parte superior.
+   - Logotipo circular "Anclora Impulso" (medallón naranja #FF6A00 sin recolorear) con subtítulo "MOMENTUM FITNESS".
+   - 7 enlaces de navegación con iconos Lucide: "Inicio" (activo con aria-current="page", fondo tonal naranja suave y texto/borde izquierdo #C2410C de alto contraste), "Nutrición", "Generar entrenamiento", "Ejercicios", "Progreso", "Logros", "Planes de salud".
+
+2. Header superior sticky (mín. 72px) en #FFFFFF con borde inferior 1px #E2E8F0:
+   - Único <h1> de la página: "Bienvenido, Carlos" y subtítulo "¿Listo para entrenar hoy?".
+   - A la derecha: botón de cambio de tema (claro/oscuro, 44x44px), selector de idioma "ES / EN" (44px alto) y menú de usuario con avatar.
+
+3. Hero "Centro de acción" (tarjeta blanca #FFFFFF con borde 1px #E2E8F0, rounded-3xl, padding generoso, layout 2 columnas 1.35fr / 0.9fr):
+   - Columna izquierda: badge/eyebrow "CENTRO DE ACCIÓN", badge semanal "3/4 sesiones esta semana", titular <h2> "Tu siguiente mejor acción ya está preparada", breve descripción motivadora y UN solo botón primario de alta visibilidad (min-h-[44px]) "Iniciar entrenamiento" con icono de flecha. Contraste AA garantizado: fondo #C2410C con texto blanco #FFFFFF (5.18:1) o #FF6A00 con texto oscuro #1A1C2B (5.87:1). Nunca texto blanco sobre #FF6A00.
+   - Columna derecha: 3 mini-tarjetas limpias sobre superficie blanca con borde 1px slate #E2E8F0:
+     * "Perfil": 85% con barra de progreso accesible.
+     * "Adherencia semanal": 75% con texto breve ("3 de 4 sesiones").
+     * "Registro nutricional": 71% con texto breve ("5 de 7 días").
+
+4. Tira de 5 KPI cards (grid-cols-5 en desktop, superficie #FFFFFF, borde 1px #E2E8F0, rounded-2xl, números tabulares tabular-nums, iconos Lucide discretos sin fondos arcoíris):
+   - "Entrenamientos totales": 24 · "3 esta semana"
+   - "Tiempo medio": 48 min · "por sesión"
+   - "Récords personales": 6 · "logros"
+   - "Este mes": 11 · "entrenamientos"
+   - "Nutrición hoy": 1.840 kcal · "132g proteína"
+
+5. Sección "Acciones rápidas" (<h2>) con 4 tarjetas (grid-cols-4, superficie neutra blanca #FFFFFF limpia con borde 1px #E2E8F0, SIN gradientes arcoíris de fondo):
+   - Cada tarjeta tiene: icono Lucide en cápsula tonal accesible (ej. naranja suave #FFF7ED con icono #C2410C o esmeralda #ECFDF5 con #047857), título <h3> oscuro #1A1C2B, descripción #475569 y botón de 44px con buen contraste:
+     1) "Iniciar entrenamiento"
+     2) "Biblioteca de ejercicios"
+     3) "Ver progreso"
+     4) "Nutrición"
+
+6. Split inferior (2 columnas, ~1.2fr / 0.95fr):
+   - Izquierda: Panel "Recordatorios y avisos" (<h2>) en tarjeta #FFFFFF con borde 1px:
+     * 4 toggles accesibles (min-h-[44px], aria-pressed): "Entrenamiento" [Activo], "Nutrición" [Activo], "Revisión semanal" [Pausado], "Reactivación" [Activo].
+     * Input de hora con etiqueta explícita <label> "Hora preferida" (valor "20:00", borde >=3:1) y botón "Guardar" (min-h-[44px]).
+     * 1 aviso accionable con badge de prioridad "Media" (borde + texto explícito #92400E sobre #FEF3C7) y botones "Ir al entrenamiento" y "Descartar" (min-h-[44px]).
+   - Derecha: Tarjeta "Última recomendación de IA" (<h2>) en #FFFFFF con borde 1px:
+     * Resumen de recomendación.
+     * 2 motivos en cajas neutras (#F8FAFC con borde 1px #E2E8F0).
+     * 3 señales compactas: "Fatiga: Baja", "Volumen: Óptimo", "Sueño: 7.5h".
+     * Caja de ajuste sugerido y botón CTA de ancho completo (min-h-[44px]).
+
+7. Lista compacta inferior "Récords personales recientes" (<h2>) en tarjeta #FFFFFF con borde 1px:
+   - Cabecera con botón "Ver todos" (min-h-[44px]).
+   - 3 filas limpias con nombre del ejercicio, fecha y badge de peso en tabular-nums:
+     * "Sentadilla con barra" · 100 kg
+     * "Press de banca" · 77.5 kg
+     * "Peso muerto rumano" · 95 kg
