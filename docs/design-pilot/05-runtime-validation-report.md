@@ -35,23 +35,42 @@ Datos estructurados completos: [runtime-audit-results.json](evidence/runtime/run
   - Modo claro: nav activo `#FFFFFF` sobre `#C2410C` (**5.18:1**), CTA hero (**5.18:1**), badge recordatorio activo (**5.18:1**).
   - Modo oscuro: `<h1>` header (**16.87:1**), `<h2>` hero (**16.87:1**), nav activo `#1A1C2B` sobre `#FF6A00` (**5.87:1**), CTA hero (**5.87:1**), badge recordatorio activo (**5.87:1**).
 - **Objetivos táctiles (`≥44px`):** `0` botones/enlaces pequeños en cabecera, navegación y contenido principal de `/dashboard`. Únicos 5 elementos `<44px` detectados: enlaces inline de `LegalFooter` (`16px`: *Términos del servicio*, *Política de privacidad*, *Aviso legal*, *hola@anclora.com*, *Cookies*).
-- **Teclado (desktop claro):**
+- **Teclado (desktop claro, `scripts/runtime-dashboard-qa.mjs`):**
   - Primer foco `Tab`: botón *Contraer sidebar*.
   - `Space` sobre toggle `button[aria-pressed]` conmutó correctamente `"true"` → `"false"`.
-  - `Enter` sobre selector de idioma abrió el menú (`menuOpen: true`); **nota:** `menuClosedAfterEsc` devolvió `false` al evaluar `isVisible()` tras 200ms (posible animación de cierre de Radix DropdownMenu o foco pendiente — marcado para re-verificación manual).
-- **Consola:** Sin errores React ni excepciones JS. Dos avisos preexistentes por vista: `upgrade-insecure-requests` ignorado en cabecera CSP `report-only` y un `404` de recurso estático.
+  - `Enter` sobre selector de idioma (`header button[aria-haspopup="menu"]`): `menuOpened: true`, `triggerStateOpen: "open"`.
+  - `Escape`: `menuClosedAfterEsc: true`, `triggerStateClosed: "closed"`, `focusReturnedToTrigger: true`.
+  - `Tab` posterior: foco pasó correctamente a `button[data-testid="user-menu"]`.
+- **Consola y red (separando avisos CSP de errores):**
+  - Sin errores JS de la aplicación ni de React.
+  - Único `404` detectado (8/8 vistas): `http://localhost:3008/_vercel/insights/script.js` — script de `@vercel/analytics` inyectado en build de producción que solo sirve la plataforma Vercel (no es un activo roto de Impulso).
+  - Aviso CSP preexistente (`8/8`): `upgrade-insecure-requests` ignorado en cabecera `Content-Security-Policy-Report-Only`.
 
 ---
 
-## 4. Hallazgos visuales detectados en inspección de capturas
+## 4. Hallazgos visuales detectados y resueltos
 
-1. **Tablet `768×1024` (claro y oscuro):** la 5.ª tarjeta KPI (*Nutrición Hoy*) queda huérfana a media anchura en la fila 3 de la rejilla `sm:grid-cols-2`. Mejora opcional recomendada: añadir `sm:col-span-2 lg:col-span-1` (igual que en la propuesta móvil de Stitch).
+1. **Tablet `768×1024` (claro y oscuro) — CORREGIDO Y VERIFICADO:** la 5.ª tarjeta KPI (*Nutrición Hoy*) quedaba huérfana a media anchura en la fila 3 de `sm:grid-cols-2`. Se aplicó `sm:col-span-2 lg:col-span-1` en `components/dashboard-content.tsx` y se re-capturaron las 8 vistas: ahora ocupa toda la fila en tablet y mantiene las 5 columnas en desktop (`1440×900`) sin overflow ni regresiones.
 2. **Jerarquía visual general:** mejora drástica frente al diseño previo con gradientes arcoíris. El medallón oficial `BrandLogo` se renderiza con nitidez en desktop, tablet y móvil en ambos temas.
 
 ---
 
-## 5. Limitaciones pendientes
+## 5. Reproducibilidad (`scripts/runtime-dashboard-qa.mjs`)
 
-- No se validó contra el backend Express real ni con PostgreSQL real (`127.0.0.1:54329` no levantado; se evitó tocar Neon remoto).
-- Re-verificar manualmente el cierre por `Escape` y retorno de foco en el `DropdownMenu` de idioma (`dashboard-header.tsx`).
+```bash
+pnpm build
+npx next start -p 3008 &
+SERVER_PID=$!
+node scripts/runtime-dashboard-qa.mjs
+kill "$SERVER_PID"
+```
+
+- Genera las 8 capturas PNG y `runtime-audit-results.json` en `docs/design-pilot/evidence/runtime/`.
+- API sintética aislada (`page.route`); **no** sustituye una integración real con PostgreSQL.
+
+---
+
+## 6. Limitaciones pendientes
+
+- No se ejecutó integración con PostgreSQL real (`127.0.0.1:54329` no escucha en este host; se evitó Neon remoto).
 - No se ejecutó `@axe-core/playwright` porque no está instalado como dependencia del proyecto (no se añadieron dependencias nuevas).

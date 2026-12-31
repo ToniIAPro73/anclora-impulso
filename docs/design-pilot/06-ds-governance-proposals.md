@@ -23,13 +23,13 @@
 
 - **Auditoría real de consumidores en `anclora-impulso`:**
   - `--coin-content: #c07860` (`anclora-design-system/src/tokens/core.css:83`) pertenece a `anclora-content-generator-ai`.
-  - En `anclora-impulso`, `--copper` (`#C07860`) **no tiene ningún consumidor en `app/`, `components/` ni `lib/`** salvo su propia declaración en `app/globals.css:41,120` y `premiumCopper: '#C07860'` en `lib/impulso-brand.ts:7`.
+  - En `anclora-impulso`, `--copper` (`#C07860`) **no tiene ningún consumidor visual en `app/`, `components/` ni `lib/`**, salvo su declaración en `app/globals.css:41,120`, `premiumCopper: '#C07860'` en `lib/impulso-brand.ts:7` y la aserción de contrato en `__tests__/branding.test.ts:9`.
   - `.dark --accent` y `.dark --sidebar-accent` ya se reasignaron en el commit `7c7fdf2` a `--coin-impulso` (`#FF6A00`) con `--accent-foreground: #1A1C2B` (5.87:1).
 - **Clasificación:**
   - Token de marca/producto: `--coin-impulso` (`#FF6A00`).
   - Token semántico: `--accent`, `--sidebar-accent`, `--destructive` (`#B42318`).
   - Token legado a retirar: `--copper` / `premiumCopper` (`#C07860`).
-- **Recomendación:** Eliminar `--copper` de `app/globals.css` y `premiumCopper` de `lib/impulso-brand.ts` en una siguiente limpieza de Impulso tras confirmar que ninguna pantalla externa ni plantilla de correo lo referencia.
+- **Recomendación:** Mantenerlo hasta decisión explícita de branding; si se aprueba su retirada, actualizar conjuntamente `app/globals.css`, `lib/impulso-brand.ts` y `__tests__/branding.test.ts`.
 
 ---
 

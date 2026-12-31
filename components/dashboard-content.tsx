@@ -477,7 +477,7 @@ export function DashboardContent() {
           </CardContent>
         </Card>
 
-        <Card className="min-w-0 min-h-[86px] border-0 bg-gradient-to-br from-emerald-50 to-lime-50 py-0 shadow-lg dark:from-emerald-900/20 dark:to-lime-900/20 lg:min-h-[78px]">
+        <Card className="min-w-0 min-h-[86px] border-0 bg-gradient-to-br from-emerald-50 to-lime-50 py-0 shadow-lg dark:from-emerald-900/20 dark:to-lime-900/20 sm:col-span-2 lg:col-span-1 lg:min-h-[78px]">
           <CardHeader className="gap-1 px-4 pb-1 pt-3 lg:px-3 lg:pb-0.5 lg:pt-2.5">
             <CardTitle className="flex min-w-0 items-center gap-2 text-[0.74rem] leading-tight md:text-[0.82rem]">
               <Apple className="h-3.5 w-3.5 text-emerald-500" />

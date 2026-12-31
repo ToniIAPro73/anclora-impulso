@@ -1,4 +1,6 @@
 {
+  "apiMode": "synthetic-mock (page.route)",
+  "baseUrl": "http://localhost:3008",
   "results": [
     {
       "file": "dashboard-light-1440x900.png",
@@ -21,32 +23,27 @@
         {
           "tag": "A",
           "text": "Términos del servicio",
-          "h": 16,
-          "w": 120
+          "h": 16
         },
         {
           "tag": "A",
           "text": "Política de privacidad",
-          "h": 16,
-          "w": 125
+          "h": 16
         },
         {
           "tag": "A",
           "text": "Aviso legal",
-          "h": 16,
-          "w": 59
+          "h": 16
         },
         {
           "tag": "A",
           "text": "hola@anclora.com",
-          "h": 16,
-          "w": 106
+          "h": 16
         },
         {
           "tag": "BUTTON",
           "text": "Cookies",
-          "h": 16,
-          "w": 45
+          "h": 16
         }
       ],
       "contrasts": [
@@ -56,8 +53,6 @@
           "text": "Bienvenido de vuelta, Carlos Mendoza",
           "fg": "oklch(0.208 0.042 265.755)",
           "bg": "rgb(255, 255, 255)",
-          "fontSize": "25.92px",
-          "fontWeight": "600",
           "ratio": null
         },
         {
@@ -66,8 +61,6 @@
           "text": "Tu siguiente mejor acción ya está prepar",
           "fg": "oklch(0.208 0.042 265.755)",
           "bg": "rgb(255, 255, 255)",
-          "fontSize": "24px",
-          "fontWeight": "600",
           "ratio": null
         },
         {
@@ -76,19 +69,7 @@
           "text": "Panel",
           "fg": "rgb(255, 255, 255)",
           "bg": "rgb(194, 65, 12)",
-          "fontSize": "13px",
-          "fontWeight": "500",
           "ratio": 5.18
-        },
-        {
-          "label": "Brand subtitle",
-          "found": true,
-          "text": "Momentum Fitness",
-          "fg": "oklch(0.553 0.195 38.402)",
-          "bg": "rgb(255, 255, 255)",
-          "fontSize": "10px",
-          "fontWeight": "400",
-          "ratio": null
         },
         {
           "label": "Primary hero CTA",
@@ -96,50 +77,29 @@
           "text": "Empezar entrenamiento",
           "fg": "rgb(255, 255, 255)",
           "bg": "rgb(194, 65, 12)",
-          "fontSize": "14px",
-          "fontWeight": "600",
           "ratio": 5.18
         },
         {
           "label": "Active reminder badge",
-          "found": true,
-          "text": "Activos",
-          "fg": "rgb(255, 255, 255)",
-          "bg": "rgb(194, 65, 12)",
-          "fontSize": "12px",
-          "fontWeight": "600",
-          "ratio": 5.18
-        },
-        {
-          "label": "Reminder time label",
-          "found": true,
-          "text": "Hora preferida",
-          "fg": "oklch(0.372 0.044 257.287)",
-          "bg": "rgb(255, 255, 255)",
-          "fontSize": "14px",
-          "fontWeight": "500",
-          "ratio": null
-        },
-        {
-          "label": "Secondary description",
-          "found": true,
-          "text": "Tu siguiente mejor acción es ejecutar el",
-          "fg": "oklch(0.446 0.043 257.281)",
-          "bg": "rgb(255, 255, 255)",
-          "fontSize": "14px",
-          "fontWeight": "400",
-          "ratio": null
+          "found": false
         }
       ],
       "keyboard": {
         "firstFocus": {
           "tag": "BUTTON",
-          "text": "Contraer sidebar"
+          "label": "Contraer sidebar"
         },
         "toggleBefore": "true",
         "toggleAfterSpace": "false",
-        "menuOpen": true,
-        "menuClosedAfterEsc": false
+        "menuOpened": true,
+        "triggerStateOpen": "open",
+        "menuClosedAfterEsc": true,
+        "triggerStateClosed": "closed",
+        "focusReturnedToTrigger": true,
+        "focusAfterTab": {
+          "tag": "BUTTON",
+          "testId": "user-menu"
+        }
       }
     },
     {
@@ -163,32 +123,27 @@
         {
           "tag": "A",
           "text": "Términos del servicio",
-          "h": 16,
-          "w": 120
+          "h": 16
         },
         {
           "tag": "A",
           "text": "Política de privacidad",
-          "h": 16,
-          "w": 125
+          "h": 16
         },
         {
           "tag": "A",
           "text": "Aviso legal",
-          "h": 16,
-          "w": 59
+          "h": 16
         },
         {
           "tag": "A",
           "text": "hola@anclora.com",
-          "h": 16,
-          "w": 106
+          "h": 16
         },
         {
           "tag": "BUTTON",
           "text": "Cookies",
-          "h": 16,
-          "w": 45
+          "h": 16
         }
       ],
       "contrasts": [
@@ -198,8 +153,6 @@
           "text": "Bienvenido de vuelta, Carlos Mendoza",
           "fg": "oklch(0.208 0.042 265.755)",
           "bg": "rgb(255, 255, 255)",
-          "fontSize": "16px",
-          "fontWeight": "600",
           "ratio": null
         },
         {
@@ -208,8 +161,6 @@
           "text": "Tu siguiente mejor acción ya está prepar",
           "fg": "oklch(0.208 0.042 265.755)",
           "bg": "rgb(255, 255, 255)",
-          "fontSize": "24px",
-          "fontWeight": "600",
           "ratio": null
         },
         {
@@ -218,19 +169,7 @@
           "text": "Panel",
           "fg": "rgb(255, 255, 255)",
           "bg": "rgb(194, 65, 12)",
-          "fontSize": "13px",
-          "fontWeight": "500",
           "ratio": 5.18
-        },
-        {
-          "label": "Brand subtitle",
-          "found": true,
-          "text": "Momentum Fitness",
-          "fg": "oklch(0.553 0.195 38.402)",
-          "bg": "rgb(255, 255, 255)",
-          "fontSize": "10px",
-          "fontWeight": "400",
-          "ratio": null
         },
         {
           "label": "Primary hero CTA",
@@ -238,39 +177,11 @@
           "text": "Empezar entrenamiento",
           "fg": "rgb(255, 255, 255)",
           "bg": "rgb(194, 65, 12)",
-          "fontSize": "14px",
-          "fontWeight": "600",
           "ratio": 5.18
         },
         {
           "label": "Active reminder badge",
-          "found": true,
-          "text": "Activos",
-          "fg": "rgb(255, 255, 255)",
-          "bg": "rgb(194, 65, 12)",
-          "fontSize": "12px",
-          "fontWeight": "600",
-          "ratio": 5.18
-        },
-        {
-          "label": "Reminder time label",
-          "found": true,
-          "text": "Hora preferida",
-          "fg": "oklch(0.372 0.044 257.287)",
-          "bg": "rgb(255, 255, 255)",
-          "fontSize": "14px",
-          "fontWeight": "500",
-          "ratio": null
-        },
-        {
-          "label": "Secondary description",
-          "found": true,
-          "text": "Tu siguiente mejor acción es ejecutar el",
-          "fg": "oklch(0.446 0.043 257.281)",
-          "bg": "rgb(255, 255, 255)",
-          "fontSize": "14px",
-          "fontWeight": "400",
-          "ratio": null
+          "found": false
         }
       ]
     },
@@ -295,32 +206,27 @@
         {
           "tag": "A",
           "text": "Términos del servicio",
-          "h": 16,
-          "w": 120
+          "h": 16
         },
         {
           "tag": "A",
           "text": "Política de privacidad",
-          "h": 16,
-          "w": 125
+          "h": 16
         },
         {
           "tag": "A",
           "text": "Aviso legal",
-          "h": 16,
-          "w": 59
+          "h": 16
         },
         {
           "tag": "A",
           "text": "hola@anclora.com",
-          "h": 16,
-          "w": 106
+          "h": 16
         },
         {
           "tag": "BUTTON",
           "text": "Cookies",
-          "h": 16,
-          "w": 45
+          "h": 16
         }
       ],
       "contrasts": [
@@ -330,8 +236,6 @@
           "text": "Bienvenido de vuelta, Carlos Mendoza",
           "fg": "oklch(0.208 0.042 265.755)",
           "bg": "rgb(255, 255, 255)",
-          "fontSize": "16px",
-          "fontWeight": "600",
           "ratio": null
         },
         {
@@ -340,8 +244,6 @@
           "text": "Tu siguiente mejor acción ya está prepar",
           "fg": "oklch(0.208 0.042 265.755)",
           "bg": "rgb(255, 255, 255)",
-          "fontSize": "24px",
-          "fontWeight": "600",
           "ratio": null
         },
         {
@@ -350,19 +252,7 @@
           "text": "Panel",
           "fg": "rgb(255, 255, 255)",
           "bg": "rgb(194, 65, 12)",
-          "fontSize": "13px",
-          "fontWeight": "500",
           "ratio": 5.18
-        },
-        {
-          "label": "Brand subtitle",
-          "found": true,
-          "text": "Momentum Fitness",
-          "fg": "oklch(0.553 0.195 38.402)",
-          "bg": "rgb(255, 255, 255)",
-          "fontSize": "10px",
-          "fontWeight": "400",
-          "ratio": null
         },
         {
           "label": "Primary hero CTA",
@@ -370,39 +260,11 @@
           "text": "Empezar entrenamiento",
           "fg": "rgb(255, 255, 255)",
           "bg": "rgb(194, 65, 12)",
-          "fontSize": "14px",
-          "fontWeight": "600",
           "ratio": 5.18
         },
         {
           "label": "Active reminder badge",
-          "found": true,
-          "text": "Activos",
-          "fg": "rgb(255, 255, 255)",
-          "bg": "rgb(194, 65, 12)",
-          "fontSize": "12px",
-          "fontWeight": "600",
-          "ratio": 5.18
-        },
-        {
-          "label": "Reminder time label",
-          "found": true,
-          "text": "Hora preferida",
-          "fg": "oklch(0.372 0.044 257.287)",
-          "bg": "rgb(255, 255, 255)",
-          "fontSize": "14px",
-          "fontWeight": "500",
-          "ratio": null
-        },
-        {
-          "label": "Secondary description",
-          "found": true,
-          "text": "Tu siguiente mejor acción es ejecutar el",
-          "fg": "oklch(0.446 0.043 257.281)",
-          "bg": "rgb(255, 255, 255)",
-          "fontSize": "14px",
-          "fontWeight": "400",
-          "ratio": null
+          "found": false
         }
       ]
     },
@@ -427,32 +289,27 @@
         {
           "tag": "A",
           "text": "Términos del servicio",
-          "h": 16,
-          "w": 120
+          "h": 16
         },
         {
           "tag": "A",
           "text": "Política de privacidad",
-          "h": 16,
-          "w": 125
+          "h": 16
         },
         {
           "tag": "A",
           "text": "Aviso legal",
-          "h": 16,
-          "w": 59
+          "h": 16
         },
         {
           "tag": "A",
           "text": "hola@anclora.com",
-          "h": 16,
-          "w": 106
+          "h": 16
         },
         {
           "tag": "BUTTON",
           "text": "Cookies",
-          "h": 16,
-          "w": 45
+          "h": 16
         }
       ],
       "contrasts": [
@@ -462,8 +319,6 @@
           "text": "Bienvenido de vuelta, Carlos Mendoza",
           "fg": "oklch(0.208 0.042 265.755)",
           "bg": "rgb(255, 255, 255)",
-          "fontSize": "16px",
-          "fontWeight": "600",
           "ratio": null
         },
         {
@@ -472,8 +327,6 @@
           "text": "Tu siguiente mejor acción ya está prepar",
           "fg": "oklch(0.208 0.042 265.755)",
           "bg": "rgb(255, 255, 255)",
-          "fontSize": "24px",
-          "fontWeight": "600",
           "ratio": null
         },
         {
@@ -482,19 +335,7 @@
           "text": "Panel",
           "fg": "rgb(255, 255, 255)",
           "bg": "rgb(194, 65, 12)",
-          "fontSize": "13px",
-          "fontWeight": "500",
           "ratio": 5.18
-        },
-        {
-          "label": "Brand subtitle",
-          "found": true,
-          "text": "Momentum Fitness",
-          "fg": "oklch(0.553 0.195 38.402)",
-          "bg": "rgb(255, 255, 255)",
-          "fontSize": "10px",
-          "fontWeight": "400",
-          "ratio": null
         },
         {
           "label": "Primary hero CTA",
@@ -502,39 +343,11 @@
           "text": "Empezar entrenamiento",
           "fg": "rgb(255, 255, 255)",
           "bg": "rgb(194, 65, 12)",
-          "fontSize": "14px",
-          "fontWeight": "600",
           "ratio": 5.18
         },
         {
           "label": "Active reminder badge",
-          "found": true,
-          "text": "Activos",
-          "fg": "rgb(255, 255, 255)",
-          "bg": "rgb(194, 65, 12)",
-          "fontSize": "12px",
-          "fontWeight": "600",
-          "ratio": 5.18
-        },
-        {
-          "label": "Reminder time label",
-          "found": true,
-          "text": "Hora preferida",
-          "fg": "oklch(0.372 0.044 257.287)",
-          "bg": "rgb(255, 255, 255)",
-          "fontSize": "14px",
-          "fontWeight": "500",
-          "ratio": null
-        },
-        {
-          "label": "Secondary description",
-          "found": true,
-          "text": "Tu siguiente mejor acción es ejecutar el",
-          "fg": "oklch(0.446 0.043 257.281)",
-          "bg": "rgb(255, 255, 255)",
-          "fontSize": "14px",
-          "fontWeight": "400",
-          "ratio": null
+          "found": false
         }
       ]
     },
@@ -559,32 +372,27 @@
         {
           "tag": "A",
           "text": "Términos del servicio",
-          "h": 16,
-          "w": 120
+          "h": 16
         },
         {
           "tag": "A",
           "text": "Política de privacidad",
-          "h": 16,
-          "w": 125
+          "h": 16
         },
         {
           "tag": "A",
           "text": "Aviso legal",
-          "h": 16,
-          "w": 59
+          "h": 16
         },
         {
           "tag": "A",
           "text": "hola@anclora.com",
-          "h": 16,
-          "w": 106
+          "h": 16
         },
         {
           "tag": "BUTTON",
           "text": "Cookies",
-          "h": 16,
-          "w": 45
+          "h": 16
         }
       ],
       "contrasts": [
@@ -594,8 +402,6 @@
           "text": "Bienvenido de vuelta, Carlos Mendoza",
           "fg": "rgb(255, 255, 255)",
           "bg": "rgb(26, 28, 43)",
-          "fontSize": "25.92px",
-          "fontWeight": "600",
           "ratio": 16.87
         },
         {
@@ -604,8 +410,6 @@
           "text": "Tu siguiente mejor acción ya está prepar",
           "fg": "rgb(255, 255, 255)",
           "bg": "rgb(26, 28, 43)",
-          "fontSize": "24px",
-          "fontWeight": "600",
           "ratio": 16.87
         },
         {
@@ -614,19 +418,7 @@
           "text": "Panel",
           "fg": "rgb(26, 28, 43)",
           "bg": "rgb(255, 106, 0)",
-          "fontSize": "13px",
-          "fontWeight": "500",
           "ratio": 5.87
-        },
-        {
-          "label": "Brand subtitle",
-          "found": true,
-          "text": "Momentum Fitness",
-          "fg": "oklch(0.837 0.128 66.29)",
-          "bg": "rgb(26, 28, 43)",
-          "fontSize": "10px",
-          "fontWeight": "400",
-          "ratio": null
         },
         {
           "label": "Primary hero CTA",
@@ -634,39 +426,11 @@
           "text": "Empezar entrenamiento",
           "fg": "rgb(26, 28, 43)",
           "bg": "rgb(255, 106, 0)",
-          "fontSize": "14px",
-          "fontWeight": "600",
           "ratio": 5.87
         },
         {
           "label": "Active reminder badge",
-          "found": true,
-          "text": "Activos",
-          "fg": "rgb(26, 28, 43)",
-          "bg": "rgb(255, 106, 0)",
-          "fontSize": "12px",
-          "fontWeight": "600",
-          "ratio": 5.87
-        },
-        {
-          "label": "Reminder time label",
-          "found": true,
-          "text": "Hora preferida",
-          "fg": "oklch(0.929 0.013 255.508)",
-          "bg": "rgb(26, 28, 43)",
-          "fontSize": "14px",
-          "fontWeight": "500",
-          "ratio": null
-        },
-        {
-          "label": "Secondary description",
-          "found": true,
-          "text": "Tu siguiente mejor acción es ejecutar el",
-          "fg": "oklch(0.869 0.022 252.894)",
-          "bg": "rgb(26, 28, 43)",
-          "fontSize": "14px",
-          "fontWeight": "400",
-          "ratio": null
+          "found": false
         }
       ]
     },
@@ -691,32 +455,27 @@
         {
           "tag": "A",
           "text": "Términos del servicio",
-          "h": 16,
-          "w": 120
+          "h": 16
         },
         {
           "tag": "A",
           "text": "Política de privacidad",
-          "h": 16,
-          "w": 125
+          "h": 16
         },
         {
           "tag": "A",
           "text": "Aviso legal",
-          "h": 16,
-          "w": 59
+          "h": 16
         },
         {
           "tag": "A",
           "text": "hola@anclora.com",
-          "h": 16,
-          "w": 106
+          "h": 16
         },
         {
           "tag": "BUTTON",
           "text": "Cookies",
-          "h": 16,
-          "w": 45
+          "h": 16
         }
       ],
       "contrasts": [
@@ -726,8 +485,6 @@
           "text": "Bienvenido de vuelta, Carlos Mendoza",
           "fg": "rgb(255, 255, 255)",
           "bg": "rgb(26, 28, 43)",
-          "fontSize": "16px",
-          "fontWeight": "600",
           "ratio": 16.87
         },
         {
@@ -736,8 +493,6 @@
           "text": "Tu siguiente mejor acción ya está prepar",
           "fg": "rgb(255, 255, 255)",
           "bg": "rgb(26, 28, 43)",
-          "fontSize": "24px",
-          "fontWeight": "600",
           "ratio": 16.87
         },
         {
@@ -746,19 +501,7 @@
           "text": "Panel",
           "fg": "rgb(26, 28, 43)",
           "bg": "rgb(255, 106, 0)",
-          "fontSize": "13px",
-          "fontWeight": "500",
           "ratio": 5.87
-        },
-        {
-          "label": "Brand subtitle",
-          "found": true,
-          "text": "Momentum Fitness",
-          "fg": "oklch(0.837 0.128 66.29)",
-          "bg": "rgb(26, 28, 43)",
-          "fontSize": "10px",
-          "fontWeight": "400",
-          "ratio": null
         },
         {
           "label": "Primary hero CTA",
@@ -766,39 +509,11 @@
           "text": "Empezar entrenamiento",
           "fg": "rgb(26, 28, 43)",
           "bg": "rgb(255, 106, 0)",
-          "fontSize": "14px",
-          "fontWeight": "600",
           "ratio": 5.87
         },
         {
           "label": "Active reminder badge",
-          "found": true,
-          "text": "Activos",
-          "fg": "rgb(26, 28, 43)",
-          "bg": "rgb(255, 106, 0)",
-          "fontSize": "12px",
-          "fontWeight": "600",
-          "ratio": 5.87
-        },
-        {
-          "label": "Reminder time label",
-          "found": true,
-          "text": "Hora preferida",
-          "fg": "oklch(0.929 0.013 255.508)",
-          "bg": "rgb(26, 28, 43)",
-          "fontSize": "14px",
-          "fontWeight": "500",
-          "ratio": null
-        },
-        {
-          "label": "Secondary description",
-          "found": true,
-          "text": "Tu siguiente mejor acción es ejecutar el",
-          "fg": "oklch(0.869 0.022 252.894)",
-          "bg": "rgb(26, 28, 43)",
-          "fontSize": "14px",
-          "fontWeight": "400",
-          "ratio": null
+          "found": false
         }
       ]
     },
@@ -823,32 +538,27 @@
         {
           "tag": "A",
           "text": "Términos del servicio",
-          "h": 16,
-          "w": 120
+          "h": 16
         },
         {
           "tag": "A",
           "text": "Política de privacidad",
-          "h": 16,
-          "w": 125
+          "h": 16
         },
         {
           "tag": "A",
           "text": "Aviso legal",
-          "h": 16,
-          "w": 59
+          "h": 16
         },
         {
           "tag": "A",
           "text": "hola@anclora.com",
-          "h": 16,
-          "w": 106
+          "h": 16
         },
         {
           "tag": "BUTTON",
           "text": "Cookies",
-          "h": 16,
-          "w": 45
+          "h": 16
         }
       ],
       "contrasts": [
@@ -858,8 +568,6 @@
           "text": "Bienvenido de vuelta, Carlos Mendoza",
           "fg": "rgb(255, 255, 255)",
           "bg": "rgb(26, 28, 43)",
-          "fontSize": "16px",
-          "fontWeight": "600",
           "ratio": 16.87
         },
         {
@@ -868,8 +576,6 @@
           "text": "Tu siguiente mejor acción ya está prepar",
           "fg": "rgb(255, 255, 255)",
           "bg": "rgb(26, 28, 43)",
-          "fontSize": "24px",
-          "fontWeight": "600",
           "ratio": 16.87
         },
         {
@@ -878,19 +584,7 @@
           "text": "Panel",
           "fg": "rgb(26, 28, 43)",
           "bg": "rgb(255, 106, 0)",
-          "fontSize": "13px",
-          "fontWeight": "500",
           "ratio": 5.87
-        },
-        {
-          "label": "Brand subtitle",
-          "found": true,
-          "text": "Momentum Fitness",
-          "fg": "oklch(0.837 0.128 66.29)",
-          "bg": "rgb(26, 28, 43)",
-          "fontSize": "10px",
-          "fontWeight": "400",
-          "ratio": null
         },
         {
           "label": "Primary hero CTA",
@@ -898,39 +592,11 @@
           "text": "Empezar entrenamiento",
           "fg": "rgb(26, 28, 43)",
           "bg": "rgb(255, 106, 0)",
-          "fontSize": "14px",
-          "fontWeight": "600",
           "ratio": 5.87
         },
         {
           "label": "Active reminder badge",
-          "found": true,
-          "text": "Activos",
-          "fg": "rgb(26, 28, 43)",
-          "bg": "rgb(255, 106, 0)",
-          "fontSize": "12px",
-          "fontWeight": "600",
-          "ratio": 5.87
-        },
-        {
-          "label": "Reminder time label",
-          "found": true,
-          "text": "Hora preferida",
-          "fg": "oklch(0.929 0.013 255.508)",
-          "bg": "rgb(26, 28, 43)",
-          "fontSize": "14px",
-          "fontWeight": "500",
-          "ratio": null
-        },
-        {
-          "label": "Secondary description",
-          "found": true,
-          "text": "Tu siguiente mejor acción es ejecutar el",
-          "fg": "oklch(0.869 0.022 252.894)",
-          "bg": "rgb(26, 28, 43)",
-          "fontSize": "14px",
-          "fontWeight": "400",
-          "ratio": null
+          "found": false
         }
       ]
     },
@@ -955,32 +621,27 @@
         {
           "tag": "A",
           "text": "Términos del servicio",
-          "h": 16,
-          "w": 120
+          "h": 16
         },
         {
           "tag": "A",
           "text": "Política de privacidad",
-          "h": 16,
-          "w": 125
+          "h": 16
         },
         {
           "tag": "A",
           "text": "Aviso legal",
-          "h": 16,
-          "w": 59
+          "h": 16
         },
         {
           "tag": "A",
           "text": "hola@anclora.com",
-          "h": 16,
-          "w": 106
+          "h": 16
         },
         {
           "tag": "BUTTON",
           "text": "Cookies",
-          "h": 16,
-          "w": 45
+          "h": 16
         }
       ],
       "contrasts": [
@@ -990,8 +651,6 @@
           "text": "Bienvenido de vuelta, Carlos Mendoza",
           "fg": "rgb(255, 255, 255)",
           "bg": "rgb(26, 28, 43)",
-          "fontSize": "16px",
-          "fontWeight": "600",
           "ratio": 16.87
         },
         {
@@ -1000,8 +659,6 @@
           "text": "Tu siguiente mejor acción ya está prepar",
           "fg": "rgb(255, 255, 255)",
           "bg": "rgb(26, 28, 43)",
-          "fontSize": "24px",
-          "fontWeight": "600",
           "ratio": 16.87
         },
         {
@@ -1010,19 +667,7 @@
           "text": "Panel",
           "fg": "rgb(26, 28, 43)",
           "bg": "rgb(255, 106, 0)",
-          "fontSize": "13px",
-          "fontWeight": "500",
           "ratio": 5.87
-        },
-        {
-          "label": "Brand subtitle",
-          "found": true,
-          "text": "Momentum Fitness",
-          "fg": "oklch(0.837 0.128 66.29)",
-          "bg": "rgb(26, 28, 43)",
-          "fontSize": "10px",
-          "fontWeight": "400",
-          "ratio": null
         },
         {
           "label": "Primary hero CTA",
@@ -1030,68 +675,75 @@
           "text": "Empezar entrenamiento",
           "fg": "rgb(26, 28, 43)",
           "bg": "rgb(255, 106, 0)",
-          "fontSize": "14px",
-          "fontWeight": "600",
           "ratio": 5.87
         },
         {
           "label": "Active reminder badge",
-          "found": true,
-          "text": "Activos",
-          "fg": "rgb(26, 28, 43)",
-          "bg": "rgb(255, 106, 0)",
-          "fontSize": "12px",
-          "fontWeight": "600",
-          "ratio": 5.87
-        },
-        {
-          "label": "Reminder time label",
-          "found": true,
-          "text": "Hora preferida",
-          "fg": "oklch(0.929 0.013 255.508)",
-          "bg": "rgb(26, 28, 43)",
-          "fontSize": "14px",
-          "fontWeight": "500",
-          "ratio": null
-        },
-        {
-          "label": "Secondary description",
-          "found": true,
-          "text": "Tu siguiente mejor acción es ejecutar el",
-          "fg": "oklch(0.869 0.022 252.894)",
-          "bg": "rgb(26, 28, 43)",
-          "fontSize": "14px",
-          "fontWeight": "400",
-          "ratio": null
+          "found": false
         }
       ]
+    }
+  ],
+  "failedRequests": [
+    {
+      "theme": "light",
+      "vp": "1440x900",
+      "status": 404,
+      "url": "http://localhost:3008/_vercel/insights/script.js"
+    },
+    {
+      "theme": "light",
+      "vp": "768x1024",
+      "status": 404,
+      "url": "http://localhost:3008/_vercel/insights/script.js"
+    },
+    {
+      "theme": "light",
+      "vp": "390x844",
+      "status": 404,
+      "url": "http://localhost:3008/_vercel/insights/script.js"
+    },
+    {
+      "theme": "light",
+      "vp": "375x812",
+      "status": 404,
+      "url": "http://localhost:3008/_vercel/insights/script.js"
+    },
+    {
+      "theme": "dark",
+      "vp": "1440x900",
+      "status": 404,
+      "url": "http://localhost:3008/_vercel/insights/script.js"
+    },
+    {
+      "theme": "dark",
+      "vp": "768x1024",
+      "status": 404,
+      "url": "http://localhost:3008/_vercel/insights/script.js"
+    },
+    {
+      "theme": "dark",
+      "vp": "390x844",
+      "status": 404,
+      "url": "http://localhost:3008/_vercel/insights/script.js"
+    },
+    {
+      "theme": "dark",
+      "vp": "375x812",
+      "status": 404,
+      "url": "http://localhost:3008/_vercel/insights/script.js"
     }
   ],
   "consoleErrors": [
     {
       "theme": "light",
       "vp": "1440x900",
-      "text": "The Content Security Policy directive 'upgrade-insecure-requests' is ignored when delivered in a report-only policy."
-    },
-    {
-      "theme": "light",
-      "vp": "1440x900",
       "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
     },
     {
       "theme": "light",
       "vp": "768x1024",
-      "text": "The Content Security Policy directive 'upgrade-insecure-requests' is ignored when delivered in a report-only policy."
-    },
-    {
-      "theme": "light",
-      "vp": "768x1024",
       "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
-    },
-    {
-      "theme": "light",
-      "vp": "390x844",
-      "text": "The Content Security Policy directive 'upgrade-insecure-requests' is ignored when delivered in a report-only policy."
     },
     {
       "theme": "light",
@@ -1101,17 +753,7 @@
     {
       "theme": "light",
       "vp": "375x812",
-      "text": "The Content Security Policy directive 'upgrade-insecure-requests' is ignored when delivered in a report-only policy."
-    },
-    {
-      "theme": "light",
-      "vp": "375x812",
       "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
-    },
-    {
-      "theme": "dark",
-      "vp": "1440x900",
-      "text": "The Content Security Policy directive 'upgrade-insecure-requests' is ignored when delivered in a report-only policy."
     },
     {
       "theme": "dark",
@@ -1121,32 +763,18 @@
     {
       "theme": "dark",
       "vp": "768x1024",
-      "text": "The Content Security Policy directive 'upgrade-insecure-requests' is ignored when delivered in a report-only policy."
-    },
-    {
-      "theme": "dark",
-      "vp": "768x1024",
       "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
     },
     {
       "theme": "dark",
       "vp": "390x844",
-      "text": "The Content Security Policy directive 'upgrade-insecure-requests' is ignored when delivered in a report-only policy."
-    },
-    {
-      "theme": "dark",
-      "vp": "390x844",
       "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
-    },
-    {
-      "theme": "dark",
-      "vp": "375x812",
-      "text": "The Content Security Policy directive 'upgrade-insecure-requests' is ignored when delivered in a report-only policy."
     },
     {
       "theme": "dark",
       "vp": "375x812",
       "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
     }
-  ]
+  ],
+  "cspWarningsCount": 8
 }

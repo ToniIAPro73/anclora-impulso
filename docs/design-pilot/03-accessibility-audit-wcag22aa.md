@@ -49,7 +49,7 @@
 | A11Y-07 | FAIL (Media) — `--destructive-foreground` igual a `--destructive` (1:1) | Corregido en `app/globals.css` (`#B42318`/`#FFFFFF` claro; `oklch(0.985 0 0)` oscuro). | **PASS (código + build)** | Validación visual con error destructivo activo |
 | A11Y-08 | FAIL (Baja) — `orange-600/80` sobre blanco (~3.56:1 en 10px) | Actualizado a `text-orange-700 dark:text-orange-300` en `navigation.tsx` y `dashboard-user-menu.tsx`. | **PASS** | Medición directa en sRGB (`oklch` en Chromium) |
 
-> **Nota teclado:** `Escape` en `DropdownMenu` de idioma registró `menuClosedAfterEsc: false` tras 200ms en la prueba automática; pendiente re-verificación manual de animación/foco. No se declara conformidad WCAG 2.2 AA completa sin prueba con lector de pantalla (NVDA/VoiceOver) y backend real.
+> **Nota teclado (resuelto):** Re-verificado con `scripts/runtime-dashboard-qa.mjs` esperando transiciones reales de Radix `DropdownMenu` (`header button[aria-haspopup="menu"]`): `menuOpened: true`, `triggerStateOpen: "open"`, `menuClosedAfterEsc: true`, `triggerStateClosed: "closed"`, `focusReturnedToTrigger: true`, `focusAfterTab: button[data-testid="user-menu"]`. El `false` previo se debió a espera fija de 200ms y selector ambiguo en el script temporal (sin defecto en el producto). No se declara conformidad WCAG 2.2 AA completa sin prueba con lector de pantalla (NVDA/VoiceOver) y backend real.
 
 ---
 
