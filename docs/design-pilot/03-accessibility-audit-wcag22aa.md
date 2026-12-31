@@ -36,18 +36,20 @@
 
 ---
 
-## 2. Matriz de hallazgos y estado final en `/dashboard`
+## 2. Matriz de hallazgos y estado final en `/dashboard` (código + runtime)
 
-| ID | Elemento afectado | Estado inicial | Corrección aplicada | Validación | Pendiente |
-| --- | --- | --- | --- | --- | --- |
-| A11Y-01 | 4 tarjetas de Acciones rápidas + nav activo + CTA hero (texto blanco sobre gradientes 1.99:1–3.96:1) | **FAIL** (Alta) | Tarjetas neutras con cápsula tonal Lucide en `dashboard-content.tsx`; CTAs y nav activo en `#C2410C`/`#FFFFFF` (5.18:1 claro) y `#FF6A00`/`#1A1C2B` (5.87:1 oscuro) | **PASS** (código + contraste verificado) | Contraste efectivo renderizado en `/dashboard` real (requiere backend `3001`) |
-| A11Y-02 | Jerarquía de encabezados (`h2` en header, `h3` en hero, sin `<h1>`) | **FAIL** (Alta) | Promovido saludo a `<h1>` en `dashboard-header.tsx` y hero a `<h2>` en `dashboard-content.tsx` | **PASS** (`dashboard-accessibility.test.tsx`) | — |
-| A11Y-03 | Input `type="time"` de recordatorio sin `id`/`htmlFor` | **FAIL** (Alta) | Añadido `htmlFor="reminder-time"` e `id="reminder-time"` + `min-h-[44px]` en `dashboard-content.tsx` | **PASS** (código + typecheck) | — |
-| A11Y-04 | Botones compactos (`h-8 lg:h-7` = 32/28px, header `h-10`) | **FAIL** (Media) | `min-h-[44px]` / `h-11` en `dashboard-content.tsx`, `dashboard-header.tsx`, `theme-cycle-button.tsx`, `navigation.tsx` | **PASS** (`dashboard-accessibility.test.tsx`) | — |
-| A11Y-05 | 4 botones toggle de recordatorios sin `aria-pressed` | **FAIL** (Media) | Añadido `aria-pressed={isActive}` en `dashboard-content.tsx` | **PASS** (código + typecheck) | — |
-| A11Y-06 | `<nav>` sin `aria-label` y enlace activo sin `aria-current="page"` | **FAIL** (Media) | Añadido `aria-label` bilingüe en `<nav>` (escritorio y móvil) y `aria-current={isActive ? "page" : undefined}` en `navigation.tsx` | **PASS** (`dashboard-accessibility.test.tsx`) | — |
-| A11Y-07 | `--destructive-foreground` igual a `--destructive` en `:root` claro (1:1) | **FAIL** (Media) | `:root` actualizado a `#B42318` / `#FFFFFF`; `.dark` a `oklch(0.985 0 0)` en `app/globals.css` | **PASS** (código + build) | — |
-| A11Y-08 | Subtítulo de marca `orange-600/80` sobre blanco (~3.56:1 en 10px) | **FAIL** (Baja) | Actualizado a `text-orange-700 dark:text-orange-300` (5.18:1 claro) en `navigation.tsx` y `dashboard-user-menu.tsx` | **PASS** (código + ESLint) | — |
+| ID | Estado anterior | Evidencia runtime (`runtime-audit-results.json`, 8/8 vistas) | Resultado | Pendiente |
+| --- | --- | --- | --- | --- |
+| A11Y-01 | FAIL (Alta) — texto blanco sobre gradientes (1.99:1–3.96:1) | Claro: nav activo y CTA hero **5.18:1** (`#FFFFFF`/`#C2410C`). Oscuro: nav activo y CTA hero **5.87:1** (`#1A1C2B`/`#FF6A00`). Tarjetas neutras sin gradientes arcoíris en capturas 1440/768/390/375. | **PASS** | — |
+| A11Y-02 | FAIL (Alta) — sin `<h1>` | `headings: { h1: 1, h2: 1 }` en las 8 vistas; `h1` oscuro **16.87:1**. | **PASS** | — |
+| A11Y-03 | FAIL (Alta) — `input[type="time"]` sin `id`/`htmlFor` | `timeLabel: true` (`label[for="reminder-time"]` vinculado a `#reminder-time`) en las 8 vistas. | **PASS** | — |
+| A11Y-04 | FAIL (Media) — botones de 28–32px / header `h-10` | `0` controles `<44px` en header, nav y contenido principal. Solo 5 enlaces inline de `LegalFooter` (`16px`). | **PASS (dashboard)** | Evaluar hit area de enlaces de `LegalFooter` |
+| A11Y-05 | FAIL (Media) — 4 toggles sin `aria-pressed` | `ariaPressed: 4` en las 8 vistas; `Space` conmutó `"true"` → `"false"` en desktop claro. | **PASS** | — |
+| A11Y-06 | FAIL (Media) — `<nav>` sin `aria-label` ni `aria-current` | `navs: ["Navegación principal"]` y `ariaCurrent: 1` en las 8 vistas. | **PASS** | — |
+| A11Y-07 | FAIL (Media) — `--destructive-foreground` igual a `--destructive` (1:1) | Corregido en `app/globals.css` (`#B42318`/`#FFFFFF` claro; `oklch(0.985 0 0)` oscuro). | **PASS (código + build)** | Validación visual con error destructivo activo |
+| A11Y-08 | FAIL (Baja) — `orange-600/80` sobre blanco (~3.56:1 en 10px) | Actualizado a `text-orange-700 dark:text-orange-300` en `navigation.tsx` y `dashboard-user-menu.tsx`. | **PASS** | Medición directa en sRGB (`oklch` en Chromium) |
+
+> **Nota teclado:** `Escape` en `DropdownMenu` de idioma registró `menuClosedAfterEsc: false` tras 200ms en la prueba automática; pendiente re-verificación manual de animación/foco. No se declara conformidad WCAG 2.2 AA completa sin prueba con lector de pantalla (NVDA/VoiceOver) y backend real.
 
 ---
 

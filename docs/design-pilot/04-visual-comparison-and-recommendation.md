@@ -21,7 +21,7 @@
 
 ## 2. Limitaciones honestas de la evaluación
 
-1. **No hay captura runtime autenticada del `/dashboard` real** en modo claro/oscuro desktop/móvil porque `ProtectedDashboardPage` requiere sesión activa contra el backend separado (`NEXT_PUBLIC_API_URL=http://localhost:3001/api`), que no está levantado en este entorno. No se desactivó la autenticación ni se expusieron credenciales. Las validaciones ejecutadas sobre la app real incluyen Jest/RTL, TypeScript, ESLint y build de producción; la inspección visual real con `agent-browser` se ejecutó sobre la variante móvil corregida (`local-mobile-dark-fixed-375.png` y `local-mobile-dark-fixed-390.png`).
+1. **Validación runtime ejecutada con API sintética aislada:** se capturaron las 8 vistas del `/dashboard` real (`next start -p 3008` + Playwright `page.route` con datos sintéticos) en `docs/design-pilot/evidence/runtime/` (ver [05-runtime-validation-report.md](05-runtime-validation-report.md)). No se conectó al backend Express/Neon remoto para proteger datos reales.
 2. **Las propuestas Stitch son estáticas (HTML + PNG)** (desktop claro, desktop oscuro y móvil oscuro); la variante móvil corregida (`stitch-dashboard-mobile-dark-fixed.html`) es una corrección **local** verificada sin overflow a 375px y 390px.
 3. **`enhance-prompt` no está expuesto como herramienta MCP independiente** en el entorno actual; se evaluó la expansión interna real de `generate_screen_from_text` (`figaro_agent`).
 4. **Metadata inconsistente en Stitch**: en la vista clara, el JSON etiquetó `theme.colorMode: "DARK"`; en la vista móvil oscura original se perdieron `aria-current`, `aria-pressed`, `BrandLogo` e icono flecha (corregidos localmente preservando el original).
